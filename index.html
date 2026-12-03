@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://assets.coincap.io https://flagcdn.com; media-src blob: data:; connect-src https://*.supabase.co wss://*.supabase.co https://api.binance.com wss://stream.binance.com:9443; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://cdn.jsdelivr.net https://assets.coincap.io https://flagcdn.com https://financialmodelingprep.com; media-src blob: data:; connect-src https://*.supabase.co wss://*.supabase.co https://api.binance.com wss://stream.binance.com:9443 https://fapi.binance.com wss://fstream.binance.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>ALMEX</title>
@@ -190,7 +190,7 @@ body.kb .bnav,body.inchat .bnav{display:none}
 #app.on{grid-template-columns:240px 1fr;grid-template-rows:minmax(0,1fr);background:rgba(5,3,10,.6)}
 .side{background:#04020a;border-right:1px solid #1d1338;padding:16px 12px;gap:3px;overflow:auto;scrollbar-width:none}
 .side::-webkit-scrollbar{display:none}
-.brand{display:grid;place-items:center;padding:2px 0 12px}.brand img{width:150px;mix-blend-mode:screen}
+.brand{display:grid;place-items:center;padding:2px 0 12px}.brand img{width:150px;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
 .nb{padding:11px 14px;border-radius:14px;gap:14px;font-size:15px;font-weight:500;color:#cbbff0;text-align:left;display:flex;align-items:center}
 .nb em{font-style:normal}
 .nb.on{background:linear-gradient(110deg,#3a1b84,#5b2bc4);color:#fff;box-shadow:0 0 0 1px #7c4dff,0 0 24px #7c3aed66}
@@ -270,7 +270,7 @@ body.inchat .top,body.kb .top{display:none}
 .mxr{display:flex;gap:12px}.bnb{display:flex;gap:10px;align-items:center;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:#0b0716}
 .st.ok{color:#22c55e}.st.bad{color:#ef4444}.st{font-weight:600}
 .usdb{padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:#0b0716;font-weight:700;color:#fff}
-.mxg{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px}
+.mxg{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px}
 .mxc,.mxl{padding:0;overflow:hidden}
 .mxt{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:12px 16px;border-bottom:1px solid #1d1338}
 .stb,.symb{background:none;color:#fff}.symb{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px}
@@ -288,7 +288,7 @@ body.inchat .top,body.kb .top{display:none}
 .mxtabs button{background:none;color:#9a8fc0;font-weight:700;padding:0 0 10px;border-bottom:2px solid transparent}.mxtabs button.on{color:#fff;border-color:#8b5cf6}
 #mxlist{max-height:480px;overflow:auto}
 .mxrow{display:flex;gap:12px;align-items:center;padding:11px 18px;cursor:pointer}.mxrow:hover,.mxrow.sel{background:#1a1033}
-.mxrow .n{flex:1;font-weight:700}.mxrow .p{text-align:right}.mxrow .chg{min-width:64px;text-align:right;font-weight:600}
+.mxrow .n{flex:1;font-weight:700}.mxrow .pr{text-align:right}.mxrow .chg{min-width:64px;text-align:right;font-weight:600}
 .mxcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .mxcd{padding:16px;display:flex;flex-direction:column;gap:6px;position:relative;overflow:hidden;cursor:pointer}.mxcd .big{font-size:26px;font-weight:800;margin-top:6px}
 .spk{position:absolute;right:0;bottom:0;width:55%;height:60px;opacity:.95}
@@ -363,6 +363,10 @@ mask-composite:intersect,intersect,intersect}
 .au-feat{padding-bottom:8px;font-size:13px}.au-feat .ic{width:28px;height:28px}.au-feat>div{gap:5px}.au-foot{padding-top:10px;padding-bottom:10px}
 .au-tag{top:22px}.au-tag b{font-size:17px;margin-bottom:5px}}
 @media(max-width:899px){.au-main h1{white-space:normal;font-size:26px}.au-card{padding:18px}.au-sub{font-size:15px}.au-art{top:4%;opacity:.5}}
+.mxtabs{overflow-x:auto;scrollbar-width:none;gap:18px}.mxtabs::-webkit-scrollbar{display:none}.mxtabs button{white-space:nowrap;font-size:14px}
+.mxrow .n .sb{font-size:11px;font-weight:400;color:#9a8fc0;margin-top:1px}
+.fch{font-size:11px;color:#c4a1ff;background:#2a1a52;border-radius:99px;padding:2px 8px;margin-left:6px;font-weight:600}
+.mxnote{padding:12px 18px 16px;font-size:12px;color:#9a8fc0;line-height:1.5}
 </style>
 </head>
 <body>
@@ -395,7 +399,7 @@ mask-composite:intersect,intersect,intersect}
     <div><span data-ic="grad"></span>Обучение<br>и ресурсы</div>
     <div><span data-ic="trophy"></span>Турниры<br>и конкурсы</div>
   </div>
-  <div class="au-foot"><span class="au-l"><span class="au-on" id="au_on"></span><span class="au-ver">версия 6.5</span></span><span class="au-sl">СТРОЙ СВОЕ ФИНАНСОВОЕ БУДУЩЕЕ ВМЕСТЕ С <b>ALMEX</b></span></div>
+  <div class="au-foot"><span class="au-l"><span class="au-on" id="au_on"></span><span class="au-ver">версия 6.6</span></span><span class="au-sl">СТРОЙ СВОЕ ФИНАНСОВОЕ БУДУЩЕЕ ВМЕСТЕ С <b>ALMEX</b></span></div>
 </div>
 </section>
 
@@ -835,7 +839,7 @@ o.remove();tsel=r.data;await loadTeams();ttab='new';A_.topen(r.data)}}});
 
 /* ---------- рынки как на макете ---------- */
 const BN='https://api.binance.com/api/v3/';
-const COINS=['BTC','ETH','SOL','BNB','XRP','DOGE','TRX','ADA','AVAX','LINK','DOT','POL','LTC','BCH','UNI','ATOM','XLM','NEAR','APT','ARB','OP','SUI','INJ','FIL','TON','SHIB','PEPE','ETC','HBAR','AAVE','MKR','RUNE','SEI','TIA','WLD','FET','ICP','IMX','GRT','SAND','MANA','CRV','EUR','GBP','AUD','TRY','BRL','JPY','CHF','CAD','PLN','UAH','ARS','MXN','ZAR','NGN','PAXG'];
+const COINS=['BTC','ETH','BNB','XRP','SOL','ADA','DOGE','TRX','TON','AVAX','LINK','DOT','POL','LTC','BCH','XLM','ATOM','ETC','UNI','FIL','NEAR','ICP','AAVE','ALGO','VET','XTZ','NEO','DASH','ZEC','EGLD','HBAR','MKR','SHIB','PEPE'];
 const NAMES={BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana',BNB:'BNB',XRP:'XRP',DOGE:'Dogecoin',TRX:'TRON',ADA:'Cardano',AVAX:'Avalanche',LINK:'Chainlink',DOT:'Polkadot',LTC:'Litecoin',EUR:'Евро',GBP:'Фунт стерлингов',AUD:'Австралийский доллар',TRY:'Турецкая лира',BRL:'Бразильский реал',JPY:'Японская иена',CHF:'Швейцарский франк',CAD:'Канадский доллар',PLN:'Польский злотый',UAH:'Гривна',ARS:'Аргентинское песо',MXN:'Мексиканское песо',ZAR:'Южноафриканский рэнд',NGN:'Найра',PAXG:'Золото (PAXG)'};
 const FLAG={EUR:'eu',GBP:'gb',AUD:'au',TRY:'tr',BRL:'br',JPY:'jp',CHF:'ch',CAD:'ca',PLN:'pl',UAH:'ua',ARS:'ar',MXN:'mx',ZAR:'za',NGN:'ng',RUB:'ru',CZK:'cz',RON:'ro',IDR:'id',COP:'co'};
 const FXS=new Set(Object.keys(FLAG));
@@ -850,15 +854,17 @@ XRP:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#23292f"/><pa
 DOGE:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#c2a633"/><text x="16" y="22" text-anchor="middle" font-family="system-ui,sans-serif" font-size="18" font-weight="800" fill="#fff">Ð</text></svg>',
 TRX:'<svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#ef0027"/><path d="M8 9.5l16 3-8 13.5zM8 9.5l9 6.3 7-3.3M17 15.8l-1 10.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'};
 const coin=(b,z=28)=>{const f=FLAG[b],ch=f?[FLU+f+'.svg','https://flagcdn.com/w80/'+f+'.png']:b==='PAXG'?[GOLDIMG]:['https://assets.coincap.io/assets/icons/'+b.toLowerCase()+'@2x.png',ICU+b.toLowerCase()+'.svg'],
-bg=(LOGO[b]||f||b==='PAXG')?'transparent':'hsl('+([...b].reduce((a,x)=>a+x.charCodeAt(0),0)*47%360)+' 55% 42%)';
-return `<i class="coin" style="width:${z}px;height:${z}px;background:${bg};font-size:${Math.round(z*.46)}px">${LOGO[b]||(f||b==='PAXG'?'':b[0])}<img src="${ch[0]}" alt="" loading="lazy" data-fb="${ch.slice(1).join('|')}"></i>`};
+bg=(LOGO[b]||b==='PAXG')?'transparent':'hsl('+([...b].reduce((a,x)=>a+x.charCodeAt(0),0)*47%360)+' 55% 42%)';
+return `<i class="coin" style="width:${z}px;height:${z}px;background:${bg};font-size:${Math.round(z*.46)}px">${LOGO[b]||(b==='PAXG'?'':b[0])}<img src="${ch[0]}" alt="" loading="lazy" data-fb="${ch.slice(1).join('|')}"></i>`};
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!=='IMG'||t.dataset.fb===undefined)return;const n=t.dataset.fb?t.dataset.fb.split('|'):[];if(n.length){t.src=n.shift();t.dataset.fb=n.join('|')}else t.remove()},true);
 const TOP4=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT'],TCOL={BTCUSDT:'#22c55e',ETHUSDT:'#818cf8',SOLUSDT:'#a855f7',BNBUSDT:'#f3ba2f'};
 const DEFFAV=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT','TRXUSDT'],MAXFAV=30;
 const IVMS={'1m':6e4,'5m':3e5,'15m':9e5,'1h':36e5,'4h':144e5,'1d':864e5},PAL=['#a78bfa','#22c55e','#ef4444','#f5b942','#ffffff','#38bdf8'];
 const MKT={on:false,all:[],list:[],sym:'BTCUSDT',iv:'15m',cur:'USD',tab:'fav',q:'',data:[],type:'c',view:{n:90,off:0},dr:{},spark:{},ws:null,kws:null,tool:'cross',hover:null,drag:null,cur2:null,ruler:null,raf:0,lt:0,sc:null,fav:null,fetching:0,ro:null,ind:{vol:true,ma:false,ema:false},ci:0,rr:2};
-const mxBase=s=>s.replace(/USDT$/,''),mxSym=()=>({USD:'$',EUR:'€',GBP:'£'}[MKT.cur]);
-const lab=s=>{const b=mxBase(s);return b==='PAXG'?'XAU (PAXG)':FXS.has(b)?b+'/USD':b+'/USDT'};
+const mxBase=s=>s.replace(/\.P$/,'').replace(/^1000(?=[A-Z])/,'').replace(/USDT$/,''),mxSym=()=>({USD:'$',EUR:'€',GBP:'£'}[MKT.cur]);
+const lab=s=>{const m=MKT.fmeta[s],raw=s.replace(/\.P$/,'').replace(/USDT$/,''),b=mxBase(s);
+if(s.endsWith('.P')){const t=m?m.type:'COIN';if(t==='COMMODITY')return raw+'/USD';if(t==='FX')return raw.replace(/^USD/,'USD/');if(t==='COIN')return raw+'/USDT';return raw}
+return b==='PAXG'?'XAU (PAXG)':FXS.has(b)?b+'/USD':b+'/USDT'};
 function pxFmt(v,s){const b=mxBase(s||MKT.sym);if(!isFinite(v))return '…';if(FXS.has(b))return v.toFixed(v<0.05?6:5);
 if(v>=1000)return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(v>=10)return v.toFixed(2);if(v>=1)return v.toFixed(4);return v.toFixed(Math.min(10,Math.max(4,3-Math.floor(Math.log10(v)))))}
 const shortN=v=>v>=1e9?(v/1e9).toFixed(2)+' млрд':v>=1e6?(v/1e6).toFixed(2)+' млн':v>=1e3?(v/1e3).toFixed(1)+' тыс':v.toFixed(0);
@@ -892,7 +898,7 @@ function mxList(){const el=$('#mxlist');if(!el)return;const q=MKT.q,fav=!q&&MKT.
 if(q){syms=MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,40);const need=syms.filter(s=>!px[s]);if(need.length&&!MKT.fetching){MKT.fetching=1;mxFetch24(need).then(()=>{MKT.fetching=0;mxList()})}}
 else syms=fav?mxFav():MKT.list;
 const fx=mxFx(),sy=mxSym(),st=el.scrollTop,head=fav?`<div class="mxlh"><span>Мой список · ${syms.length}/${MAXFAV}</span><button class="lk2" data-a="mxadd">+ Добавить</button></div>`:'';
-el.innerHTML=head+(syms.length?syms.map(s=>{const p=px[s],b=mxBase(s);return `<div class="mxrow ${s===MKT.sym?'sel':''}" data-a="mxsel" data-i="${s}">${coin(b)}<div class="n">${lab(s)}</div><div class="p">${p?sy+pxFmt(p.c*fx,s):'…'}</div><div class="chg ${p&&p.ch<0?'neg':'pos'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':''}</div>${fav?`<button class="rm" data-a="mxrm" data-i="${s}" aria-label="Убрать из списка">×</button>`:''}</div>`}).join(''):'<div class="mu" style="padding:20px;line-height:1.5">'+(fav?'Список пуст. Нажми «+ Добавить» или звёздочку у графика, чтобы собрать свой список.':'Ничего не найдено')+'</div>');
+el.innerHTML=head+(syms.length?syms.map(s=>{const p=px[s],b=mxBase(s);return `<div class="mxrow ${s===MKT.sym?'sel':''}" data-a="mxsel" data-i="${s}">${coin(b)}<div class="n">${lab(s)}</div><div class="pr">${p?sy+pxFmt(p.c*fx,s):'…'}</div><div class="chg ${p&&p.ch<0?'neg':'pos'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':''}</div>${fav?`<button class="rm" data-a="mxrm" data-i="${s}" aria-label="Убрать из списка">×</button>`:''}</div>`}).join(''):'<div class="mu" style="padding:20px;line-height:1.5">'+(fav?'Список пуст. Нажми «+ Добавить» или звёздочку у графика, чтобы собрать свой список.':'Ничего не найдено')+'</div>');
 el.scrollTop=st;$$('.mxtabs button').forEach(b=>b.classList.toggle('on',b.dataset.i===MKT.tab&&!q))}
 function mxCards(){const el=$('#mxcards');if(!el)return;const fx=mxFx(),sy=mxSym();
 el.innerHTML=TOP4.map(s=>{const p=px[s],b=mxBase(s),h=MKT.spark[s]||[],col=TCOL[s];let sv='';
@@ -1105,6 +1111,89 @@ $$('[data-ic]').forEach(e=>{e.innerHTML=ic(e.dataset.ic)});
 
 /* ---------- глазик пароля ---------- */
 $$('.eye').forEach(b=>{b.innerHTML=ic('eye');b.onclick=()=>{const i=$('#'+b.dataset.t),on=i.type==='password';i.type=on?'text':'password';b.innerHTML=ic(on?'eyeoff':'eye');b.setAttribute('aria-label',on?'Скрыть пароль':'Показать пароль')}});
+
+/* ---------- фьючерсы, форекс, золото, сырьё, акции ---------- */
+const BNF='https://fapi.binance.com/fapi/v1/';
+Object.assign(MKT,{fmeta:{},futAll:[],cats:{crypto:[],fx:[],fut:[],com:[],stk:[],fxF:[]},fws:null,pollT:null,futOk:null,fut24:0});
+const isF=s=>s.endsWith('.P'),rawS=s=>s.replace(/\.P$/,'');
+const COINS_C=COINS.slice(),FXL=['EUR','GBP','AUD','CAD','CHF','JPY','TRY','BRL','PLN'];
+Object.assign(NAMES,{TON:'Toncoin',BCH:'Bitcoin Cash',XLM:'Stellar',ATOM:'Cosmos',ETC:'Ethereum Classic',UNI:'Uniswap',FIL:'Filecoin',NEAR:'NEAR',ICP:'Internet Computer',AAVE:'Aave',ALGO:'Algorand',VET:'VeChain',XTZ:'Tezos',NEO:'NEO',DASH:'Dash',ZEC:'Zcash',EGLD:'MultiversX',HBAR:'Hedera',MKR:'Maker',SHIB:'Shiba Inu',PEPE:'Pepe',POL:'Polygon'});
+const TNAME={XAU:'Золото',XAG:'Серебро',XPT:'Платина',XPD:'Палладий',CL:'Нефть WTI',WTI:'Нефть WTI',USOIL:'Нефть WTI',BZ:'Нефть Brent',BRENT:'Нефть Brent',UKOIL:'Нефть Brent',NG:'Природный газ',NATGAS:'Природный газ',HG:'Медь',COPPER:'Медь',TSLA:'Tesla',NVDA:'NVIDIA',AAPL:'Apple',MSFT:'Microsoft',AMZN:'Amazon',GOOGL:'Alphabet',GOOG:'Alphabet',META:'Meta',NFLX:'Netflix',AMD:'AMD',INTC:'Intel',COIN:'Coinbase',MSTR:'Strategy',PLTR:'Palantir',HOOD:'Robinhood',QQQ:'Nasdaq 100 (ETF QQQ)',SPY:'S&P 500 (ETF SPY)',DIA:'Dow Jones (ETF DIA)',IWM:'Russell 2000 (ETF IWM)',BABA:'Alibaba',UBER:'Uber',DIS:'Disney',JPM:'JPMorgan',V:'Visa',MA:'Mastercard',KO:'Coca-Cola',NKE:'Nike',ORCL:'Oracle',AVGO:'Broadcom',TSM:'TSMC',CRM:'Salesforce',PYPL:'PayPal',BA:'Boeing',XOM:'Exxon Mobil',WMT:'Walmart',USDBRL:'Доллар / реал'};
+function pxFmt(v,s){const m=MKT.fmeta[s||MKT.sym],b=mxBase(s||MKT.sym);if(!isFinite(v))return '…';
+if(FXS.has(b)||(m&&m.type==='FX'))return v.toFixed(v<0.05?6:v<100?5:3);
+if(v>=1000)return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});if(v>=10)return v.toFixed(2);if(v>=1)return v.toFixed(4);return v.toFixed(Math.min(10,Math.max(4,3-Math.floor(Math.log10(v)))))}
+const gradDot=(c1,c2,t,tc)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs><circle cx="16" cy="16" r="16" fill="url(#g)"/><text x="16" y="21" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="800" fill="${tc}">${t}</text></svg>`);
+const DROPI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#1b1b24"/><path d="M16 6c3.5 5 7 8.4 7 12.2a7 7 0 0 1-14 0C9 14.400 12.500 11 16 6z" fill="#f5b942"/><path d="M13 19a3.200 3.200 0 0 0 3 3.300" fill="none" stroke="#1b1b24" stroke-width="1.600" stroke-linecap="round"/></svg>');
+const FLAMEI='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#2563eb"/><path d="M16 5c1 4 6 6 6 12a6 6 0 0 1-12 0c0-2.500 1-4 2.500-5.500.2 2 1 3 2 3.500C14.500 11 14 8 16 5z" fill="#fff"/></svg>');
+const CMI={XAU:GOLDIMG,XAG:gradDot('#f1f5f9','#94a3b8','Ag','#475569'),XPT:gradDot('#e2e8f0','#64748b','Pt','#334155'),XPD:gradDot('#cbd5e1','#64748b','Pd','#334155'),HG:gradDot('#f59e0b','#b45309','Cu','#ffffff'),CL:DROPI,WTI:DROPI,USOIL:DROPI,BZ:DROPI,BRENT:DROPI,UKOIL:DROPI,NG:FLAMEI,NATGAS:FLAMEI};
+const imgCoin=(src,z,bg,txt)=>`<i class="coin" style="width:${z}px;height:${z}px;background:${bg};font-size:${Math.round(z*.46)}px">${txt}<img src="${src}" alt="" loading="lazy" data-fb=""></i>`;
+function icon(s,z=28){const m=MKT.fmeta[s],b=mxBase(s);
+if(m&&m.type==='COMMODITY')return imgCoin(CMI[m.base]||gradDot('#64748b','#334155',esc(m.base.slice(0,2)),'#ffffff'),z,'transparent','');
+if(m&&m.type==='EQUITY')return imgCoin('https://financialmodelingprep.com/image-stock/'+encodeURIComponent(m.base)+'.png',z,'hsl('+(([...m.base].reduce((a,x)=>a+x.charCodeAt(0),0)*47)%360)+' 45% 40%)',esc(m.base[0]||'?'));
+if(m&&m.type==='FX'){const cc=m.base.replace(/^USD/,'').slice(0,3);return coin(FLAG[cc]?cc:b,z)}
+return coin(b,z)}
+async function mxFetchF(){try{const r=await fetch(BNF+'ticker/24hr'),a=await r.json();if(Array.isArray(a)){MKT.fut24=1;a.forEach(x=>{px[x.symbol+'.P']={c:+x.lastPrice,ch:+x.priceChangePercent,h:+x.highPrice,l:+x.lowPrice,q:+x.quoteVolume}})}}catch(e){}}
+async function mxFetch24(syms){const sp=syms.filter(s=>!isF(s));
+if(sp.length){try{const r=await fetch(BN+'ticker/24hr?symbols='+encodeURIComponent(JSON.stringify(sp))),a=await r.json();if(Array.isArray(a))a.forEach(x=>px[x.symbol]={c:+x.lastPrice,ch:+x.priceChangePercent,h:+x.highPrice,l:+x.lowPrice,q:+x.quoteVolume})}catch(e){}}
+if(syms.some(isF)&&!MKT.fut24)await mxFetchF()}
+async function mxFutInit(){try{const r=await fetch(BNF+'exchangeInfo'),j=await r.json();if(!j.symbols)throw 0;const F=MKT.fmeta;MKT.futAll=[];
+j.symbols.forEach(x=>{if(x.status!=='TRADING'||x.quoteAsset!=='USDT')return;const tf=x.contractType==='TRADIFI_PERPETUAL';if(!tf&&x.contractType!=='PERPETUAL')return;
+const k=x.symbol+'.P';F[k]={base:x.baseAsset,type:tf?x.underlyingType:'COIN',tf};MKT.futAll.push(k)});
+const C=MKT.cats,by=t=>MKT.futAll.filter(k=>F[k].tf&&F[k].type===t),set=new Set(MKT.all);
+C.fut=COINS_C.map(b=>F[b+'USDT.P']?b+'USDT.P':F['1000'+b+'USDT.P']?'1000'+b+'USDT.P':null).filter(Boolean);
+C.com=[...(set.has('PAXGUSDT')?['PAXGUSDT']:[]),...by('COMMODITY')];C.stk=by('EQUITY');C.fxF=by('FX');MKT.futOk=true}catch(e){MKT.futOk=false}}
+async function mxInit(){if(MKT.on)return;MKT.on=true;
+try{if(!MKT.all.length){const r=await fetch(BN+'ticker/price'),a=await r.json();MKT.all=a.map(x=>x.symbol).filter(s=>/USDT$/.test(s)&&!/(UP|DOWN|BULL|BEAR)USDT$/.test(s)&&!/^(USDC|FDUSD|TUSD|BUSD|USDP|EURI)USDT$/.test(s)).sort()}
+MKT.list=COINS_C.map(c=>c+'USDT').filter(s=>new Set(MKT.all).has(s));MKT.cats.crypto=MKT.list;MKT.cats.fx=FXL.map(c=>c+'USDT').filter(s=>MKT.all.includes(s))}catch(e){mxStatus(false);return}
+if(!MKT.futOk)await mxFutInit();
+const C=MKT.cats,set=new Set(MKT.all);if(!MKT.futOk)C.com=set.has('PAXGUSDT')?['PAXGUSDT']:[];C.fx=[...FXL.map(c=>c+'USDT').filter(s=>set.has(s)),...C.fxF];
+await mxFetch24([...new Set([...MKT.list,...C.fx.filter(s=>!isF(s)),...C.com.filter(s=>!isF(s)),...mxFav().filter(s=>!isF(s)&&set.has(s))])]);
+if(MKT.futOk)await mxFetchF();
+mxList();mxCards();mxHeadPx();mxWS();mxFWS();mxSpark();
+MKT.pollT=setInterval(()=>{if(MKT.tab==='stk'&&MKT.futOk)mxFetchF().then(mxList)},15000)}
+function mxWS(){try{if(MKT.ws){MKT.ws.onclose=null;MKT.ws.close()}const C=MKT.cats,set=new Set(MKT.all),ks=[...new Set([...MKT.list,...C.fx.filter(s=>!isF(s)),...C.com.filter(s=>!isF(s)),...mxFav().filter(s=>!isF(s)&&set.has(s))])];
+const w=new WebSocket('wss://stream.binance.com:9443/stream?streams='+ks.map(s=>s.toLowerCase()+'@miniTicker').join('/'));MKT.ws=w;
+w.onopen=()=>mxStatus(true);w.onerror=()=>mxStatus(false);w.onclose=()=>{mxStatus(false);if(MKT.on)setTimeout(()=>{if(MKT.on)mxWS()},4000)};
+w.onmessage=e=>{const d=JSON.parse(e.data).data;if(!d)return;px[d.s]={c:+d.c,ch:(+d.c-+d.o)/+d.o*100,h:+d.h,l:+d.l,q:+d.q};if(Date.now()-MKT.lt>1000){MKT.lt=Date.now();mxList();mxCards();mxHeadPx()}}}catch(e){mxStatus(false)}}
+function mxFWS(){if(!MKT.futOk)return;try{if(MKT.fws){MKT.fws.onclose=null;MKT.fws.close()}const C=MKT.cats,top=mxStkSorted().slice(0,25);
+const ks=[...new Set([...C.fut,...C.com.filter(isF),...C.fxF,...top,...mxFav().filter(s=>isF(s)&&MKT.fmeta[s])])];
+const w=new WebSocket('wss://fstream.binance.com/stream?streams='+ks.map(k=>rawS(k).toLowerCase()+'@miniTicker').join('/'));MKT.fws=w;
+w.onclose=()=>{if(MKT.on)setTimeout(()=>{if(MKT.on)mxFWS()},5000)};
+w.onmessage=e=>{const d=JSON.parse(e.data).data;if(!d)return;px[d.s+'.P']={c:+d.c,ch:(+d.c-+d.o)/+d.o*100,h:+d.h,l:+d.l,q:+d.q};if(Date.now()-MKT.lt>1000){MKT.lt=Date.now();mxList();mxCards();mxHeadPx()}}}catch(e){}}
+function mxStop(){MKT.on=false;['ws','kws','fws'].forEach(k=>{if(MKT[k]){MKT[k].onclose=null;MKT[k].close();MKT[k]=null}});if(MKT.pollT){clearInterval(MKT.pollT);MKT.pollT=null}if(MKT.ro){MKT.ro.disconnect();MKT.ro=null}}
+async function mxK(){const s=MKT.sym,iv=MKT.iv;MKT.data=[];mxLoadDr();mxReq();
+try{const r=await fetch(`${isF(s)?BNF:BN}klines?symbol=${rawS(s)}&interval=${iv}&limit=300`),a=await r.json();if(s!==MKT.sym||iv!==MKT.iv)return;MKT.data=a.map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]}));MKT.view.off=0;mxHeadPx();mxReq()}catch(e){}
+mxKWS()}
+function mxKWS(){try{if(MKT.kws){MKT.kws.onclose=null;MKT.kws.close()}const s=MKT.sym,iv=MKT.iv,w=new WebSocket(`${isF(s)?'wss://fstream.binance.com/ws/':'wss://stream.binance.com:9443/ws/'}${rawS(s).toLowerCase()}@kline_${iv}`);MKT.kws=w;
+w.onmessage=e=>{const k=JSON.parse(e.data).k;if(!k||s!==MKT.sym)return;const c={t:k.t,o:+k.o,h:+k.h,l:+k.l,c:+k.c,v:+k.v},D=MKT.data,L=D[D.length-1];if(!L)return;if(L.t===c.t)D[D.length-1]=c;else if(c.t>L.t){D.push(c);if(D.length>600)D.shift()}mxHeadPx();mxReq()}}catch(e){}}
+function mxStkSorted(){return(MKT.cats.stk||[]).slice().sort((a,b)=>((px[b]||{}).q||0)-((px[a]||{}).q||0)).slice(0,60)}
+function mxSub(s){const b=mxBase(s);if(!isF(s))return FXS.has(b)||b==='PAXG'?(NAMES[b]||''):'';const m=MKT.fmeta[s]||{},nm=TNAME[m.base]||NAMES[b]||'';return 'Фьючерс'+(nm?' · '+nm:'')}
+const MXTABS=[['fav','Избранное'],['crypto','Крипто'],['fut','Фьючерсы'],['com','Золото и сырьё'],['stk','Акции и ETF'],['fx','Форекс']];
+function mxList(){const el=$('#mxlist');if(!el)return;const q=MKT.q,tab=MKT.tab,C=MKT.cats;let syms,note='';
+if(q){const sp=MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,30),fu=MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,30);syms=[...sp,...fu];
+const need=sp.filter(s=>!px[s]);if(need.length&&!MKT.fetching){MKT.fetching=1;mxFetch24(need).then(()=>{MKT.fetching=0;mxList()})}}
+else if(tab==='fav')syms=mxFav();else if(tab==='crypto')syms=C.crypto;else if(tab==='fut')syms=C.fut;else if(tab==='com')syms=C.com;else if(tab==='stk')syms=mxStkSorted();else syms=C.fx;
+if(!q){if(tab==='fx')note='Binance даёт только часть валютных пар к USDT. Цена показана как стоимость валюты в долларах (например JPY/USD). Полный Forex в привычной записи EUR/USD и USD/JPY, как у брокера, подключим отдельным поставщиком данных.';
+if(tab==='stk')note='Это токенизированные фьючерсы на акции и ETF. Индекс Nasdaq 100 на Binance представлен ETF QQQ, если он есть в списке. Показаны самые активные, остальные ищи через поиск.';
+if(tab==='com')note='Золото, серебро и сырьё торгуются как бессрочные фьючерсы. Токен PAXG повторяет цену золота.';
+if(['fut','com','stk'].includes(tab)&&MKT.futOk===false)note='Фьючерсы Binance недоступны с этого адреса или в твоём регионе.'}
+const fx=mxFx(),sy=mxSym(),st=el.scrollTop,fav=!q&&tab==='fav',head=fav?`<div class="mxlh"><span>Мой список · ${syms.length}/${MAXFAV}</span><button class="lk2" data-a="mxadd">+ Добавить</button></div>`:'';
+el.innerHTML=head+(syms.length?syms.map(s=>{const p=px[s],sb=mxSub(s);return `<div class="mxrow ${s===MKT.sym?'sel':''}" data-a="mxsel" data-i="${s}">${icon(s)}<div class="n">${lab(s)}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div><div class="pr">${p?sy+pxFmt(p.c*fx,s):'…'}</div><div class="chg ${p&&p.ch<0?'neg':'pos'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':''}</div>${fav?`<button class="rm" data-a="mxrm" data-i="${s}" aria-label="Убрать из списка">×</button>`:''}</div>`}).join(''):'<div class="mu" style="padding:20px;line-height:1.5">'+(fav?'Список пуст. Нажми «+ Добавить» или звёздочку у графика, чтобы собрать свой список.':(q?'Ничего не найдено':'Здесь пока пусто'))+'</div>')+(note?`<div class="mxnote">${esc(note)}</div>`:'');
+el.scrollTop=st;$$('.mxtabs button').forEach(b=>b.classList.toggle('on',b.dataset.i===tab&&!q))}
+function mxHead(){const el=$('#mxt');if(!el)return;const fv=mxFav().includes(MKT.sym);
+const FS='<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',CM='<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+el.innerHTML=`<button class="stb ${fv?'fav':''}" data-a="mxfav" aria-label="В мой список" title="В мой список">${ic('star')}</button><button class="symb" data-a="mxpick">${icon(MKT.sym,30)} <b>${lab(MKT.sym)}</b>${isF(MKT.sym)?'<span class="fch">фьючерс</span>':''}${ic('chev','s')}</button><div class="pxs"><b id="mxp"></b><span id="mxc"></span></div><div class="ivs">${['1m','5m','15m','1h','4h','1d'].map(v=>`<button class="${v===MKT.iv?'on':''}" data-a="mxiv" data-i="${v}">${v}</button>`).join('')}</div><div class="ivs">${[['vol','Объём'],['ma','MA20'],['ema','EMA50']].map(x=>`<button class="${MKT.ind[x[0]]?'on':''}" data-a="mxind" data-i="${x[0]}">${x[1]}</button>`).join('')}</div><div class="tbr"><button data-a="mxtype" aria-label="Тип графика" title="Свечи или линия">${ic('markets')}</button><button data-a="mxfs" aria-label="Во весь экран" title="Во весь экран">${FS}</button><button data-a="mxshot" aria-label="Снимок графика" title="Снимок графика">${CM}</button></div>`;mxHeadPx()}
+V.mk=()=>`<div class="tw"><div class="mxh"><div><h1>Рынки</h1><div class="mu">Актуальные цены, графики и аналитика в реальном времени</div></div><div class="mxr"><div class="bnb"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z" fill="#f3ba2f"/></svg><b>Binance</b><span id="mxst" class="st">● Подключение…</span></div><button class="usdb" id="usdb" data-a="usd">${MKT.cur} ▾</button></div></div>
+<div class="mxg"><div class="card mxc" id="mxcard"><div class="mxt" id="mxt"></div><div class="mxs2" id="mxs2"></div><div class="mxb"><div class="mxtools" id="mxtools"></div><div class="mxcv"><div class="mxleg" id="mxleg"></div><canvas id="chcv"></canvas></div></div></div>
+<div class="card mxl"><div class="mxtabs">${MXTABS.map(t=>`<button data-a="mxtab" data-i="${t[0]}">${t[1]}</button>`).join('')}</div><div id="mxlist"></div></div></div>
+<div class="sech" style="margin-top:22px"><div class="u" style="font-size:20px">Топ рынки</div><button class="lk2" data-a="mxall">Все рынки →</button></div><div class="mxcards" id="mxcards"></div></div>`;
+function mxPicker(multi){const o=document.createElement('div');o.className='mo';o.innerHTML=`<div class="mb"><div class="u" style="margin-bottom:10px">${multi?'Мой список: добавь или убери пары':'Выбери инструмент'}</div><input class="in" id="mxq" placeholder="Поиск: BTC, EUR, XAU, TSLA…" autocomplete="off"><div class="gl" id="mxr"></div><button class="lnk" id="mxno">${multi?'Готово':'Закрыть'}</button></div>`;document.body.appendChild(o);
+const draw=()=>{const q=$('#mxq').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),C=MKT.cats;let l=q?[...MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,40),...MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,40)]:[...C.crypto,...C.com,...C.fut,...mxStkSorted().slice(0,20),...C.fx];l=[...new Set(l)].slice(0,100);const f=mxFav();
+$('#mxr').innerHTML=l.map(s=>{const sb=mxSub(s);return `<div class="mxrow" data-s="${s}">${icon(s,26)}<div class="n">${lab(s)}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div>${multi?`<span class="chk ${f.includes(s)?'on':''}">${f.includes(s)?'✓':'+'}</span>`:''}</div>`}).join('')||'<div class="mu">Ничего не найдено</div>'};draw();
+$('#mxq').oninput=draw;o.onclick=e=>{const r=e.target.closest('[data-s]');
+if(r){const s=r.dataset.s;if(multi){const f=mxFav(),k=f.indexOf(s);if(k>=0)f.splice(k,1);else if(f.length>=MAXFAV)return;else f.push(s);mxSaveFav();draw();mxList();mxHead();if(!px[s])mxFetch24([s]).then(mxList)}else{o.remove();A_.mxsel(s)}}
+else if(e.target===o||e.target.id==='mxno')o.remove()};$('#mxq').focus()}
+Object.assign(A_,{mxall(){A_.mxtab('crypto')}});
 </script>
 </body>
 </html>
