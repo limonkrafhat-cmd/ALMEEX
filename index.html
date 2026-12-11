@@ -862,7 +862,7 @@ const DEFFAV=['BTCUSDT','ETHUSDT','SOLUSDT','BNBUSDT','XRPUSDT','DOGEUSDT','TRXU
 const IVMS={'1m':6e4,'5m':3e5,'15m':9e5,'1h':36e5,'4h':144e5,'1d':864e5},PAL=['#a78bfa','#22c55e','#ef4444','#f5b942','#ffffff','#38bdf8'];
 const MKT={on:false,all:[],list:[],sym:'BTCUSDT',iv:'15m',cur:'USD',tab:'fav',q:'',data:[],type:'c',view:{n:90,off:0},dr:{},spark:{},ws:null,kws:null,tool:'cross',hover:null,drag:null,cur2:null,ruler:null,raf:0,lt:0,sc:null,fav:null,fetching:0,ro:null,ind:{vol:true,ma:false,ema:false},ci:0,rr:2};
 const mxBase=s=>s.replace(/\.P$/,'').replace(/^1000(?=[A-Z])/,'').replace(/USDT$/,''),mxSym=()=>({USD:'$',EUR:'€',GBP:'£'}[MKT.cur]);
-const lab=s=>{const m=MKT.fmeta[s],raw=s.replace(/\.P$/,'').replace(/USDT$/,''),b=mxBase(s);
+var lab=s=>{const m=MKT.fmeta[s],raw=s.replace(/\.P$/,'').replace(/USDT$/,''),b=mxBase(s);
 if(s.endsWith('.P')){const t=m?m.type:'COIN';if(t==='COMMODITY')return raw+'/USD';if(t==='FX')return raw.replace(/^USD/,'USD/');if(t==='COIN')return raw+'/USDT';return raw}
 return b==='PAXG'?'XAU (PAXG)':FXS.has(b)?b+'/USD':b+'/USDT'};
 function pxFmt(v,s){const b=mxBase(s||MKT.sym);if(!isFinite(v))return '…';if(FXS.has(b))return v.toFixed(v<0.05?6:5);
@@ -871,7 +871,7 @@ const shortN=v=>v>=1e9?(v/1e9).toFixed(2)+' млрд':v>=1e6?(v/1e6).toFixed(2)+
 function mxFx(){if(MKT.cur==='USD')return 1;const p=px[MKT.cur==='EUR'?'EURUSDT':'GBPUSDT'];return p&&p.c?1/p.c:1}
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r))),f=r/p;return(f<1.5?1:f<3?2:f<7?5:10)*p}
 const mxReq=()=>{if(!MKT.raf)MKT.raf=requestAnimationFrame(()=>{MKT.raf=0;mxDraw()})};
-const mxCol=()=>PAL[MKT.ci%PAL.length];
+var mxCol=()=>PAL[MKT.ci%PAL.length];
 function mxFav(){if(!MKT.fav){let a=me&&Array.isArray(me.watch)&&me.watch.length?me.watch:null;if(!a){try{a=JSON.parse(localStorage.getItem('almex_fav'))}catch(e){}}MKT.fav=Array.isArray(a)&&a.length?a.slice():DEFFAV.slice()}return MKT.fav}
 async function mxSaveFav(){const f=MKT.fav;try{localStorage.setItem('almex_fav',JSON.stringify(f))}catch(e){}if(me){me.watch=f.slice();try{await sb.from('profiles').update({watch:f}).eq('id',uid)}catch(e){}}}
 function mxLoadDr(){const k='almex_dr_'+MKT.sym;if(!MKT.dr[MKT.sym]){let a=[];try{a=JSON.parse(localStorage.getItem(k))||[]}catch(e){}MKT.dr[MKT.sym]=Array.isArray(a)?a:[]}}
@@ -919,8 +919,8 @@ try{const r=await fetch(BN+'ticker/price'),a=await r.json();MKT.all=a.map(x=>x.s
 const set=new Set(MKT.all);MKT.list=COINS.map(c=>c+'USDT').filter(s=>set.has(s));
 await mxFetch24([...new Set([...MKT.list,...mxFav().filter(s=>set.has(s))])]);mxList();mxCards();mxHeadPx();mxWS();mxSpark()}catch(e){mxStatus(false)}}
 function mxStop(){MKT.on=false;['ws','kws'].forEach(k=>{if(MKT[k]){MKT[k].onclose=null;MKT[k].close();MKT[k]=null}});if(MKT.ro){MKT.ro.disconnect();MKT.ro=null}}
-const mxX=t=>{const c=MKT.sc;return c.pL+c.bw*((t-c.t0)/c.ivMs+.5)},mxY=p=>{const c=MKT.sc;return c.pT+(1-(p*c.fx-c.lo)/(c.hi-c.lo))*c.ch};
-const mxPt=(x,y)=>{const c=MKT.sc;return{t:c.t0+((x-c.pL)/c.bw-.5)*c.ivMs,p:(c.lo+(1-(y-c.pT)/c.ch)*(c.hi-c.lo))/c.fx}};
+var mxX=t=>{const c=MKT.sc;return c.pL+c.bw*((t-c.t0)/c.ivMs+.5)},mxY=p=>{const c=MKT.sc;return c.pT+(1-(p*c.fx-c.lo)/(c.hi-c.lo))*c.ch};
+var mxPt=(x,y)=>{const c=MKT.sc;return{t:c.t0+((x-c.pL)/c.bw-.5)*c.ivMs,p:(c.lo+(1-(y-c.pT)/c.ch)*(c.hi-c.lo))/c.fx}};
 const dseg=(px_,py,x1,y1,x2,y2)=>{const dx=x2-x1,dy=y2-y1,l=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px_-x1)*dx+(py-y1)*dy)/l));return Math.hypot(px_-(x1+t*dx),py-(y1+t*dy))};
 function mxHit(o,x,y){switch(o.k){
 case 'hline':return Math.abs(y-mxY(o.p))<7;
@@ -955,7 +955,7 @@ cv.onpointerleave=()=>{MKT.hover=null;MKT.drag=null;mxReq()};
 cv.onwheel=e=>{e.preventDefault();MKT.view.n*=e.deltaY>0?1.12:.89;mxReq()};
 if(window.ResizeObserver){MKT.ro=new ResizeObserver(()=>mxReq());MKT.ro.observe(cv.parentElement)}}
 document.addEventListener('fullscreenchange',()=>setTimeout(mxReq,120));
-function mxObj(x,o,W,H,pR,pB,pT){const X=mxX,Y=mxY,fx=MKT.sc.fx;x.save();x.strokeStyle=o.c||'#a78bfa';x.fillStyle=o.c||'#a78bfa';x.lineWidth=2;x.setLineDash([]);x.textBaseline='middle';x.font='12px system-ui,sans-serif';x.textAlign='left';
+function mxObj(x,o,W,H,pR,pB,pT){const X=mxX,Y=mxY,fx=MKT.sc.fx;x.save();x.strokeStyle=o.c||'#a78bfa';x.fillStyle=o.c||'#a78bfa';x.lineWidth=o.w||2;x.setLineDash([]);x.textBaseline='middle';x.font='12px system-ui,sans-serif';x.textAlign='left';
 const line=(a,b)=>{x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke()},tag=(txt,xx,yy,col)=>{const w=x.measureText(txt).width+10;x.fillStyle=col||'#3b2a73';x.fillRect(xx,yy-10,w,20);x.fillStyle='#fff';x.fillText(txt,xx+5,yy)};
 switch(o.k){
 case 'hline':{const y=Y(o.p);line([0,y],[W-pR,y]);tag(pxFmt(o.p*fx,MKT.sym),W-pR,y,o.c);break}
@@ -1194,6 +1194,353 @@ $('#mxq').oninput=draw;o.onclick=e=>{const r=e.target.closest('[data-s]');
 if(r){const s=r.dataset.s;if(multi){const f=mxFav(),k=f.indexOf(s);if(k>=0)f.splice(k,1);else if(f.length>=MAXFAV)return;else f.push(s);mxSaveFav();draw();mxList();mxHead();if(!px[s])mxFetch24([s]).then(mxList)}else{o.remove();A_.mxsel(s)}}
 else if(e.target===o||e.target.id==='mxno')o.remove()};$('#mxq').focus()}
 Object.assign(A_,{mxall(){A_.mxtab('crypto')}});
+</script>
+<style id="almex-charts-css">
+.mxsub{display:flex;gap:8px;padding:10px 18px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #1d1338}
+.mxsub::-webkit-scrollbar{display:none}
+.mxsub button{flex:none;background:#1a1033;color:#cbbff0;border-radius:99px;padding:6px 14px;font-size:13px;font-weight:600}
+.mxsub button.on{background:#4c1fb0;color:#fff}
+.pairi{display:inline-flex;align-items:center;flex:none}.pairi .coin+.coin{margin-left:-9px;box-shadow:0 0 0 2px #100a1e}
+.mxlive{position:absolute;right:92px;bottom:34px;z-index:3;background:#4c1fb0;color:#fff;border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600;box-shadow:0 4px 16px #0008}
+.mxtoast{position:absolute;left:50%;top:44px;transform:translateX(-50%);z-index:4;background:#150a2ecc;color:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:13px;opacity:0;pointer-events:none;transition:opacity .2s}.mxtoast.on{opacity:1}
+.mxc.mxfs{position:fixed;inset:0;z-index:95;border-radius:0;margin:0;display:flex;flex-direction:column;background:#0b0716;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.mxc.mxfs .mxb{flex:1;height:auto;min-height:0}
+.mxc.mxfs .mxcv{height:auto;min-height:0}
+body.mxfsb .bnav{display:none!important}
+.cfgp{position:fixed;z-index:110;right:12px;top:64px;bottom:12px;width:min(340px,calc(100vw - 24px));overflow:auto;background:#150a2e;border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 12px 40px #000a}
+@media(max-width:799px){.cfgp{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:52vh}.mxc.mxfs .mxcv{flex:1}}
+.cfgp h4{margin:14px 0 6px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#9a8fc0}
+.cfh{display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.cfh button{background:none;color:#9a8fc0;font-size:24px;line-height:1}
+.cfr{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:14px}
+.cfr input[type=color]{width:42px;height:28px;padding:0;border:1px solid var(--line);border-radius:8px;background:none}
+.cfr input[type=checkbox]{width:18px;height:18px;accent-color:#8b5cf6}
+.cfr input[type=range]{width:130px;accent-color:#8b5cf6}
+.cfc{display:flex;flex-wrap:wrap;gap:6px}
+.cfc button{padding:7px 12px;border-radius:99px;background:#1a1033;color:#cbbff0;font-size:13px}
+.cfc button.on{background:#4c1fb0;color:#fff}
+.cfb{display:flex;gap:8px;margin-top:14px}.cfb button{flex:1;padding:10px;border-radius:12px;background:#1a1033;color:#fff;font-weight:600}.cfb .p{background:#6d28ff}
+
+</style>
+<script id="almex-charts">
+/* ===== ALMEX · графики v2: настройки как в TradingView, форекс и индексы, будущее/прошлое, полный экран ===== */
+(function(){
+'use strict';
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const isY=s=>typeof s==='string'&&s.startsWith('Y:');
+Object.assign(MKT,{noMore:{},yqt:{},fxSub:'maj',yOk:null,yErr:'',loadingMore:false,yBusy:false,yFail:0,T:null,Tk:''});
+
+/* ---------- источник котировок для форекса и индексов (Supabase Edge Function «market») ---------- */
+const YURL=window.ALMEX_MARKET_URL||(String(CFG.url||'').replace(/\/$/,'')+'/functions/v1/clever-responder');
+async function yGet(p){const h={};if(/^eyJ/.test(CFG.key||'')){h.apikey=CFG.key;h.Authorization='Bearer '+CFG.key}
+ const r=await fetch(YURL+'?'+new URLSearchParams(p),{headers:h});if(!r.ok)throw new Error('market '+r.status);return r.json()}
+
+/* ---------- каталог: форекс и индексы ---------- */
+const CUR={USD:'Доллар США',EUR:'Евро',GBP:'Фунт',JPY:'Иена',CHF:'Франк',AUD:'Австралийский доллар',CAD:'Канадский доллар',NZD:'Новозеландский доллар',CNY:'Юань',HKD:'Гонконгский доллар',SGD:'Сингапурский доллар',SEK:'Шведская крона',NOK:'Норвежская крона',DKK:'Датская крона',PLN:'Злотый',CZK:'Чешская крона',HUF:'Форинт',TRY:'Турецкая лира',ZAR:'Рэнд',MXN:'Мексиканское песо',BRL:'Реал',INR:'Рупия',THB:'Бат',KZT:'Тенге'};
+const CC={USD:'us',EUR:'eu',GBP:'gb',JPY:'jp',CHF:'ch',AUD:'au',CAD:'ca',NZD:'nz',CNY:'cn',HKD:'hk',SGD:'sg',SEK:'se',NOK:'no',DKK:'dk',PLN:'pl',CZK:'cz',HUF:'hu',TRY:'tr',ZAR:'za',MXN:'mx',BRL:'br',INR:'in',THB:'th',KZT:'kz'};
+const YCAT=[];
+const addFx=(g,list)=>list.forEach(p=>{const a=p.slice(0,3),b=p.slice(3);YCAT.push({s:'Y:'+p+'=X',y:p+'=X',l:a+'/'+b,n:CUR[a]+' / '+CUR[b],g,t:'fx',a,b,k:(a+b+p).toUpperCase()})});
+addFx('maj',['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD','NZDUSD']);
+addFx('cross',['EURGBP','EURJPY','EURCHF','EURAUD','EURCAD','EURNZD','GBPJPY','GBPCHF','GBPAUD','GBPCAD','GBPNZD','AUDJPY','AUDCHF','AUDCAD','AUDNZD','CADJPY','CADCHF','CHFJPY','NZDJPY','NZDCHF','NZDCAD']);
+addFx('exo',['USDTRY','USDZAR','USDMXN','USDPLN','USDSEK','USDNOK','USDDKK','USDCZK','USDHUF','USDSGD','USDHKD','USDCNY','USDINR','USDTHB','USDBRL','USDKZT','EURTRY','EURPLN','EURSEK','EURNOK','EURCZK','EURHUF']);
+[['^GSPC','SPX','S&P 500 · США','us'],['^NDX','NDX','Nasdaq 100 · США','us'],['^DJI','DJI','Dow Jones · США','us'],['^RUT','RUT','Russell 2000 · США','us'],['^VIX','VIX','Индекс волатильности VIX','us'],['DX-Y.NYB','DXY','Индекс доллара США','us'],
+ ['^GDAXI','DAX','DAX 40 · Германия','de'],['^FTSE','FTSE','FTSE 100 · Великобритания','gb'],['^FCHI','CAC','CAC 40 · Франция','fr'],['^STOXX50E','SX5E','Euro Stoxx 50 · Еврозона','eu'],['^IBEX','IBEX','IBEX 35 · Испания','es'],
+ ['^N225','N225','Nikkei 225 · Япония','jp'],['^HSI','HSI','Hang Seng · Гонконг','hk'],['000001.SS','SSEC','Shanghai Composite · Китай','cn'],['^AXJO','AXJO','S&P/ASX 200 · Австралия','au'],['^KS11','KOSPI','KOSPI · Южная Корея','kr'],
+ ['^BSESN','SENSEX','BSE Sensex · Индия','in'],['^NSEI','NIFTY','Nifty 50 · Индия','in'],['^GSPTSE','TSX','S&P/TSX · Канада','ca'],['^BVSP','IBOV','Bovespa · Бразилия','br']
+].forEach(r=>YCAT.push({s:'Y:'+r[0],y:r[0],l:r[1],n:r[2],g:'idx',t:'idx',cc:r[3],k:(r[1]+r[2].split(' ·')[0]).toUpperCase().replace(/[^A-Z0-9]/g,'')}));
+const YMAP=new Map(YCAT.map(c=>[c.s,c]));
+
+/* ---------- обёртки над существующими функциями: для Y-символов своя логика ---------- */
+const _lab=lab,_pxFmt=pxFmt,_icon=icon,_mxSub=mxSub;
+window.lab=function(s){const c=YMAP.get(s);return c?c.l:_lab(s)};
+window.pxFmt=function(v,s){const c=YMAP.get(s||MKT.sym);if(!c)return _pxFmt(v,s);if(!isFinite(v))return '…';
+ if(c.t==='idx')return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ return v.toFixed(v>=1000?2:v>=100?3:v>=10?4:5)};
+const fl=(cc,z)=>imgCoin(FLU+cc+'.svg',z,'#1a1033','');
+window.icon=function(s,z=28){const c=YMAP.get(s);if(!c)return _icon(s,z);
+ if(c.t==='fx'){const q=Math.round(z*.78);return `<span class="pairi">${fl(CC[c.a],q)}${fl(CC[c.b],q)}</span>`}
+ return fl(c.cc,z)};
+window.mxSub=function(s){const c=YMAP.get(s);return c?c.n:_mxSub(s)};
+
+/* ---------- тема графика (у каждого пользователя своя) ---------- */
+const TYPES=['c','h','b','ha','l','a'],TNAME2={c:'Свечи',h:'Пустые свечи',b:'Бары',ha:'Heikin Ashi',l:'Линия',a:'Область'};
+const DEFT={bg:'#0b0716',bg2:'#1a1033',grad:false,grid:'#1d1338',gridH:true,gridV:true,text:'#9a8fc0',up:'#22c55e',dn:'#ef4444',upB:'#22c55e',dnB:'#ef4444',upW:'#22c55e',dnW:'#ef4444',border:false,type:'c',line:'#a78bfa',cross:'#6b5a99',dash:true,tag:'#3b2a73',lastLine:true,volA:.32,wm:false,ma:'#f5b942',ema:'#38bdf8',iw:1.5,dc:'',dw:2};
+const COLK=['bg','bg2','grid','text','up','dn','upB','dnB','upW','dnW','line','cross','tag','ma','ema'],HEX=/^#[0-9a-f]{6}$/i;
+const PRE={
+ almex:{n:'Almex',bg:'#0b0716',grid:'#1d1338',text:'#9a8fc0',up:'#22c55e',dn:'#ef4444',line:'#a78bfa',cross:'#6b5a99',tag:'#3b2a73',ma:'#f5b942',ema:'#38bdf8'},
+ tvd:{n:'TradingView тёмная',bg:'#131722',grid:'#2a2e39',text:'#787b86',up:'#089981',dn:'#f23645',line:'#2962ff',cross:'#758696',tag:'#363a45',ma:'#ff9800',ema:'#2962ff'},
+ tvl:{n:'TradingView светлая',bg:'#ffffff',grid:'#e0e3eb',text:'#131722',up:'#089981',dn:'#f23645',line:'#2962ff',cross:'#9598a1',tag:'#131722',ma:'#ff9800',ema:'#2962ff'},
+ mid:{n:'Полночь',bg:'#050816',grid:'#0e1430',text:'#7f8bb3',up:'#38bdf8',dn:'#f472b6',line:'#38bdf8',cross:'#5b6aa8',tag:'#1e2a5a',ma:'#fbbf24',ema:'#a78bfa'},
+ term:{n:'Терминал',bg:'#020a05',grid:'#0b2214',text:'#3f8f5f',up:'#00e676',dn:'#ff1744',line:'#00e676',cross:'#2f7a4f',tag:'#0f3d24',ma:'#ffee58',ema:'#40c4ff'}};
+function sane(o){const T=Object.assign({},DEFT);o=o&&typeof o==='object'?o:{};
+ for(const k in DEFT){if(!(k in o))continue;const v=o[k],d=DEFT[k];
+  if(COLK.includes(k)){if(typeof v==='string'&&HEX.test(v))T[k]=v}
+  else if(k==='dc'){if(v===''||(typeof v==='string'&&HEX.test(v)))T[k]=v}
+  else if(k==='type'){if(TYPES.includes(v))T[k]=v}
+  else if(typeof d==='boolean')T[k]=!!v;
+  else if(typeof d==='number'){const n=+v;if(isFinite(n))T[k]=n}}
+ T.volA=clamp(T.volA,.05,1);T.iw=clamp(T.iw,1,4);T.dw=clamp(T.dw,1,5);return T}
+const themeKey=()=>'almex_chart_'+(uid||'guest');
+function cTheme(){const k=themeKey();if(MKT.T&&MKT.Tk===k)return MKT.T;let l=null,s=null;
+ try{l=JSON.parse(localStorage.getItem(k))}catch(e){}
+ if(me&&me.chart_cfg&&typeof me.chart_cfg==='object')s=me.chart_cfg;
+ MKT.T=sane(Object.assign({},l&&typeof l==='object'?l:{},s||{}));MKT.Tk=k;return MKT.T}
+function cSave(){const T=MKT.T;if(!T)return;try{localStorage.setItem(MKT.Tk,JSON.stringify(T))}catch(e){}
+ if(me&&sb&&uid&&('chart_cfg' in me)){clearTimeout(MKT.Tsv);MKT.Tsv=setTimeout(()=>{try{me.chart_cfg=Object.assign({},T);sb.from('profiles').update({chart_cfg:T}).eq('id',uid).then(()=>{},()=>{})}catch(e){}},1200)}}
+window.mxCol=function(){const T=cTheme();return T.dc||PAL[MKT.ci%PAL.length]};
+const _mxAdd=mxAdd;window.mxAdd=function(o){o.w=cTheme().dw;_mxAdd(o)};
+const hexA=(h,a)=>{const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
+
+/* ---------- Heikin Ashi ---------- */
+function haOf(D){const L=D[D.length-1],key=D.length+'|'+D[0].t+'|'+L.c+'|'+L.h+'|'+L.l;if(MKT._ha&&MKT._haK===key)return MKT._ha;
+ const r=new Array(D.length);let po=0,pc=0;
+ for(let i=0;i<D.length;i++){const k=D[i],c=(k.o+k.h+k.l+k.c)/4,o=i?(po+pc)/2:(k.o+k.c)/2;r[i]={t:k.t,o,c,h:Math.max(k.h,o,c),l:Math.min(k.l,o,c),v:k.v};po=o;pc=c}
+ MKT._ha=r;MKT._haK=key;return r}
+
+/* ---------- отрисовка графика ---------- */
+window.mxDraw=function(){
+ const cv=$('#chcv');if(!cv)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ const d=Math.min(devicePixelRatio||1,2);
+ if(cv.width!==Math.round(W*d)||cv.height!==Math.round(H*d)){cv.width=Math.round(W*d);cv.height=Math.round(H*d)}
+ const T=cTheme(),x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);
+ if(T.grad){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,T.bg);g.addColorStop(1,T.bg2);x.fillStyle=g}else x.fillStyle=T.bg;
+ x.fillRect(0,0,W,H);
+ const D=MKT.data;
+ if(!D.length){x.fillStyle=T.text;x.font='14px system-ui,sans-serif';x.textAlign='left';x.textBaseline='alphabetic';x.fillText(MKT.yErr||'Загрузка графика…',20,50);return}
+ const fx=isY(MKT.sym)?1:mxFx(),V=MKT.view,iv=IVMS[MKT.iv];
+ V.n=clamp(V.n,8,1500);const n=Math.round(V.n),fut=Math.max(3,Math.round(n*.75));
+ V.off=clamp(Math.round(V.off),-fut,Math.max(0,D.length-3));
+ const end=D.length-V.off,start=end-n,i0=Math.max(0,start),i1=Math.min(D.length,end);
+ const pR=W<520?64:84,pB=26,pT=34,pL=6,cw=W-pL-pR,chh=H-pT-pB,bw=cw/n,X=k=>pL+bw*(k+.5);
+ const src=T.type==='ha'?haOf(D):D;
+ let lo=Infinity,hi=-Infinity;for(let i=i0;i<i1;i++){const k=src[i];if(k.l*fx<lo)lo=k.l*fx;if(k.h*fx>hi)hi=k.h*fx}
+ if(!isFinite(lo)){lo=0;hi=1}
+ let pd=(hi-lo)*.08;if(!pd)pd=Math.abs(hi)*.01||1;lo-=pd;hi+=pd;
+ const Y=v=>pT+(1-(v-lo)/(hi-lo))*chh;
+ const last=D[D.length-1],first=D[0],L1=D.length-1;
+ const idxOf=t=>{if(t>=last.t)return L1+(t-last.t)/iv;if(t<=first.t)return(t-first.t)/iv;let a=0,b=L1;while(b-a>1){const m=(a+b)>>1;if(D[m].t<=t)a=m;else b=m}return a+(t-D[a].t)/(D[b].t-D[a].t)};
+ const tOf=i=>{if(i>=L1)return last.t+(i-L1)*iv;if(i<=0)return first.t+i*iv;const a=Math.floor(i);return D[a].t+(i-a)*(D[a+1].t-D[a].t)};
+ MKT.sc={lo,hi,pT,ch:chh,fx,pL,bw,t0:tOf(start),ivMs:iv,start,n,t2s:t=>idxOf(t)-start,s2t:k=>tOf(k+start)};
+ /* сетка и подписи */
+ x.lineWidth=1;x.font='11px system-ui,sans-serif';x.textBaseline='middle';x.textAlign='left';x.setLineDash([]);
+ const st=niceStep((hi-lo)/6);x.strokeStyle=T.grid;x.fillStyle=T.text;
+ for(let v=Math.ceil(lo/st)*st;v<hi;v+=st){const yy=Math.round(Y(v))+.5;if(T.gridH){x.beginPath();x.moveTo(pL,yy);x.lineTo(W-pR,yy);x.stroke()}x.fillText(pxFmt(v,MKT.sym),W-pR+8,yy)}
+ const ev=Math.max(1,Math.ceil(90/bw));x.textAlign='center';
+ for(let idx=Math.ceil(start/ev)*ev;idx<end;idx+=ev){const k=idx-start,dt=new Date(tOf(idx)),xx=Math.round(X(k))+.5,dm=dt.getDate()+'.'+String(dt.getMonth()+1).padStart(2,'0');
+  const lb=MKT.iv==='1d'||(dt.getHours()===0&&dt.getMinutes()===0)?dm:String(dt.getHours()).padStart(2,'0')+':'+String(dt.getMinutes()).padStart(2,'0');
+  if(T.gridV){x.strokeStyle=T.grid;x.beginPath();x.moveTo(xx,pT);x.lineTo(xx,H-pB);x.stroke()}
+  x.fillStyle=T.text;x.fillText(lb,xx,H-pB/2)}
+ if(T.wm){x.save();x.globalAlpha=.07;x.fillStyle=T.text;x.font='800 '+Math.round(Math.min(cw,chh)/5)+'px system-ui,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(lab(MKT.sym),pL+cw/2,pT+chh/2);x.restore()}
+ /* объём */
+ if(MKT.ind.vol){let mv=0;for(let i=i0;i<i1;i++)if(D[i].v>mv)mv=D[i].v;
+  if(mv>0){const vh=chh*.18,bv=Math.max(1,bw*.68);x.save();x.globalAlpha=T.volA;for(let i=i0;i<i1;i++){const k=D[i];x.fillStyle=k.c>=k.o?T.up:T.dn;const h=k.v/mv*vh;x.fillRect(X(i-start)-bv/2,H-pB-h,bv,h)}x.restore()}}
+ /* основной ряд */
+ const ty=T.type,bwid=Math.max(1,bw*.68);x.lineWidth=1;
+ if(ty==='l'||ty==='a'){x.beginPath();for(let i=i0;i<i1;i++){const a=X(i-start),b=Y(D[i].c*fx);i===i0?x.moveTo(a,b):x.lineTo(a,b)}
+  x.strokeStyle=T.line;x.lineWidth=2;x.lineJoin='round';x.stroke();
+  if(ty==='a'){x.lineTo(X(i1-1-start),H-pB);x.lineTo(X(i0-start),H-pB);x.closePath();const g=x.createLinearGradient(0,pT,0,H-pB);g.addColorStop(0,hexA(T.line,.4));g.addColorStop(1,hexA(T.line,0));x.fillStyle=g;x.fill()}
+  x.lineWidth=1}
+ else{for(let i=i0;i<i1;i++){const k=src[i],up=k.c>=k.o,xx=X(i-start),yo=Y(k.o*fx),yc=Y(k.c*fx),yh=Y(k.h*fx),yl=Y(k.l*fx);
+  if(ty==='b'){x.strokeStyle=up?T.up:T.dn;x.lineWidth=Math.max(1,Math.min(2,bw*.15));x.beginPath();x.moveTo(xx,yh);x.lineTo(xx,yl);x.moveTo(xx-bwid/2,yo);x.lineTo(xx,yo);x.moveTo(xx,yc);x.lineTo(xx+bwid/2,yc);x.stroke();x.lineWidth=1}
+  else{x.strokeStyle=up?T.upW:T.dnW;x.beginPath();x.moveTo(xx,yh);x.lineTo(xx,yl);x.stroke();
+   const top=Math.min(yo,yc),bh=Math.max(1,Math.abs(yo-yc)),left=xx-bwid/2;
+   if(ty==='h'&&up){if(bwid>3){x.strokeStyle=T.upB;x.strokeRect(Math.round(left)+.5,Math.round(top)+.5,Math.max(1,bwid-1),Math.max(1,bh-1))}else{x.fillStyle=T.upB;x.fillRect(left,top,bwid,bh)}}
+   else{x.fillStyle=up?T.up:T.dn;x.fillRect(left,top,bwid,bh);if(T.border&&bwid>3){x.strokeStyle=up?T.upB:T.dnB;x.strokeRect(left+.5,top+.5,Math.max(0,bwid-1),Math.max(0,bh-1))}}}}}
+ /* индикаторы */
+ const avg=m=>D.map((_,i)=>{if(i<m-1)return null;let s=0;for(let j=i-m+1;j<=i;j++)s+=D[j].c;return s/m}),ema=m=>{const k=2/(m+1);let e=null;return D.map(c=>{e=e==null?c.c:c.c*k+e*(1-k);return e})};
+ const ovl=(arr,col)=>{x.beginPath();let on=false;for(let i=i0;i<i1;i++){const v=arr[i];if(v==null)continue;const a=X(i-start),b=Y(v*fx);on?x.lineTo(a,b):x.moveTo(a,b);on=true}x.strokeStyle=col;x.lineWidth=T.iw;x.stroke();x.lineWidth=1};
+ if(MKT.ind.ma)ovl(avg(20),T.ma);if(MKT.ind.ema)ovl(ema(50),T.ema);
+ /* рисунки */
+ x.save();x.beginPath();x.rect(pL,pT,cw,chh);x.clip();mxLoadDr();(MKT.dr[MKT.sym]||[]).forEach(o=>mxObj(x,o,W,H,pR,pB,pT));
+ let cur=MKT.cur2;if(cur){if(cur.k==='long'||cur.k==='short')cur=mxPos(cur);mxObj(x,cur,W,H,pR,pB,pT)}if(MKT.ruler)mxObj(x,MKT.ruler,W,H,pR,pB,pT);x.restore();
+ /* линия последней цены */
+ x.font='11px system-ui,sans-serif';x.textBaseline='middle';x.setLineDash([]);
+ const tag=(yy,txt,col)=>{x.fillStyle=col;x.fillRect(W-pR,yy-10,pR,20);x.fillStyle='#fff';x.textAlign='left';x.fillText(txt,W-pR+6,yy)};
+ const ly=Y(last.c*fx);
+ if(T.lastLine&&V.off<=0&&ly>=pT&&ly<=H-pB){const col=last.c>=last.o?T.up:T.dn;x.strokeStyle=col;x.setLineDash([3,4]);x.beginPath();x.moveTo(pL,ly);x.lineTo(W-pR,ly);x.stroke();x.setLineDash([]);tag(ly,pxFmt(last.c*fx,MKT.sym),col)}
+ /* перекрестие */
+ const hv=MKT.hover;let bar=last;
+ if(hv&&hv.x>pL&&hv.x<W-pR&&hv.y>pT&&hv.y<H-pB){const k=Math.floor((hv.x-pL)/bw),idx=start+k;bar=D[idx]||(idx<0?first:last);
+  x.strokeStyle=T.cross;x.lineWidth=1;if(T.dash)x.setLineDash([4,4]);x.beginPath();x.moveTo(Math.round(X(k))+.5,pT);x.lineTo(Math.round(X(k))+.5,H-pB);x.moveTo(pL,Math.round(hv.y)+.5);x.lineTo(W-pR,Math.round(hv.y)+.5);x.stroke();x.setLineDash([]);
+  tag(hv.y,pxFmt(lo+(1-(hv.y-pT)/chh)*(hi-lo),MKT.sym),T.tag);
+  const dt=new Date(tOf(idx)),lb=MKT.iv==='1d'?dt.toLocaleDateString('ru'):dt.toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+  const tw=x.measureText(lb).width+14,tx=Math.max(pL,Math.min(W-pR-tw,X(k)-tw/2));x.fillStyle=T.tag;x.fillRect(tx,H-pB+2,tw,20);x.fillStyle='#fff';x.textAlign='center';x.fillText(lb,tx+tw/2,H-pB/2+1)}
+ const lg=$('#mxleg');
+ if(lg){const ch=bar.c-bar.o,pc=bar.o?ch/bar.o*100:0,c=bar.c>=bar.o?T.up:T.dn,f=v=>pxFmt(v*fx,MKT.sym),m=`<span style="color:${T.text}">`;
+  lg.innerHTML=`${m}O</span> <span style="color:${c}">${f(bar.o)}</span> ${m}H</span> <span style="color:${c}">${f(bar.h)}</span> ${m}L</span> <span style="color:${c}">${f(bar.l)}</span> ${m}C</span> <span style="color:${c}">${f(bar.c)} ${ch>=0?'+':''}${pxFmt(Math.abs(ch)*fx,MKT.sym)} (${pc>=0?'+':''}${pc.toFixed(2)}%)</span>`}
+ const lv=$('#mxlive');if(lv)lv.hidden=V.off===0;
+ if(start<15)mxMore();
+};
+
+/* ---------- время ↔ слот (с учётом пропусков: выходные у форекса и индексов) ---------- */
+window.mxX=function(t){const c=MKT.sc;return c.pL+c.bw*(c.t2s(t)+.5)};
+window.mxPt=function(x,y){const c=MKT.sc;return{t:c.s2t((x-c.pL)/c.bw-.5),p:(c.lo+(1-(y-c.pT)/c.ch)*(c.hi-c.lo))/c.fx}};
+
+/* ---------- подгрузка истории влево ---------- */
+const SPAN={'1m':4,'5m':20,'15m':40,'1h':150,'4h':300,'1d':1200};
+async function yHist(s,iv,before){const c=YMAP.get(s),p2=Math.floor(before/1000),p1=p2-SPAN[iv]*86400;
+ const j=await yGet({k:'chart',s:c.y,i:iv,p1,p2});if(!j||!Array.isArray(j.t))return[];
+ return j.t.map((t,i)=>({t,o:j.o[i],h:j.h[i],l:j.l[i],c:j.c[i],v:j.v[i]}))}
+window.mxMore=async function(){const s=MKT.sym,iv=MKT.iv,key=s+'|'+iv;
+ if(MKT.loadingMore||MKT.noMore[key]||!MKT.data.length)return;MKT.loadingMore=true;
+ try{const first=MKT.data[0].t;let rows=[];
+  if(isY(s))rows=await yHist(s,iv,first);
+  else{const r=await fetch(`${isF(s)?BNF:BN}klines?symbol=${rawS(s)}&interval=${iv}&endTime=${first-1}&limit=1000`),a=await r.json();rows=Array.isArray(a)?a.map(k=>({t:k[0],o:+k[1],h:+k[2],l:+k[3],c:+k[4],v:+k[5]})):[]}
+  if(s!==MKT.sym||iv!==MKT.iv)return;
+  rows=rows.filter(k=>k.t<first);
+  if(!rows.length)MKT.noMore[key]=1;else MKT.data=rows.concat(MKT.data)}
+ catch(e){MKT.noMore[key]=1}
+ finally{MKT.loadingMore=false;mxReq()}};
+
+/* ---------- загрузка свечей для форекса и индексов ---------- */
+const _mxK=mxK;
+window.mxK=async function(){const s=MKT.sym;if(!isY(s)){MKT.yErr='';stopLive();return _mxK()}
+ const iv=MKT.iv;MKT.data=[];MKT.yErr='';mxLoadDr();mxReq();
+ if(MKT.kws){MKT.kws.onclose=null;MKT.kws.close();MKT.kws=null}
+ try{const rows=await yHist(s,iv,Date.now()+36e5);if(s!==MKT.sym||iv!==MKT.iv)return;
+  if(!rows.length){MKT.yErr='Нет данных по этому инструменту за выбранный период.';mxReq();return}
+  MKT.data=rows;MKT.view.off=0;MKT.yOk=true;mxHeadPx();mxReq();
+  if(rows.length<120)mxMore();startLive()}
+ catch(e){MKT.yOk=false;MKT.yErr='Источник котировок не отвечает. Проверь функцию market в Supabase.';mxReq();mxList()}};
+function startLive(){stopLive();MKT.yLive=setInterval(async()=>{const s=MKT.sym,iv=MKT.iv;if(document.hidden||!isY(s)||!MKT.data.length)return;
+ try{const p2=Math.floor(Date.now()/1000)+3600,p1=p2-(iv==='1d'?10:iv==='4h'?6:3)*86400,j=await yGet({k:'chart',s:YMAP.get(s).y,i:iv,p1,p2});
+  if(s!==MKT.sym||iv!==MKT.iv||!j||!Array.isArray(j.t))return;const D=MKT.data;
+  j.t.forEach((t,i)=>{const b={t,o:j.o[i],h:j.h[i],l:j.l[i],c:j.c[i],v:j.v[i]},L=D[D.length-1];if(L&&L.t===t)D[D.length-1]=b;else if(L&&t>L.t)D.push(b)});
+  mxHeadPx();mxReq()}catch(e){}},10000)}
+function stopLive(){if(MKT.yLive){clearInterval(MKT.yLive);MKT.yLive=null}}
+
+/* ---------- котировки списка (форекс и индексы) ---------- */
+async function yEnsure(list,force){const now=Date.now(),need=list.filter(s=>YMAP.has(s)&&(force||!MKT.yqt[s]||now-MKT.yqt[s]>25000));
+ if(!need.length||MKT.yBusy)return;MKT.yBusy=true;need.forEach(s=>MKT.yqt[s]=now);
+ try{for(let i=0;i<need.length;i+=30){const ch=need.slice(i,i+30),j=await yGet({k:'quotes',s:ch.map(s=>YMAP.get(s).y).join(',')});MKT.yOk=true;
+   for(const s of ch){const q=j.q&&j.q[YMAP.get(s).y];if(q&&q.c>0)px[s]={c:q.c,ch:q.pc?(q.c-q.pc)/q.pc*100:0,h:q.h||0,l:q.l||0,q:0,pc:q.pc||0}}}
+  MKT.yFail=0;mxList();mxHeadPx()}
+ catch(e){MKT.yOk=false;MKT.yFail=Date.now();mxList()}
+ finally{MKT.yBusy=false}}
+function visibleY(){const a=new Set(mxFav().filter(isY));if(isY(MKT.sym))a.add(MKT.sym);if(!MKT.q&&MKT.tab==='fx'&&MKT.fxSub!=='bn')YCAT.filter(c=>c.g===MKT.fxSub).forEach(c=>a.add(c.s));return[...a]}
+function yStart(){clearInterval(MKT.yT);MKT.yT=setInterval(()=>{if(document.hidden)return;if(MKT.yOk===false&&Date.now()-MKT.yFail<60000)return;yEnsure(visibleY(),true)},20000);yEnsure(visibleY(),true)}
+
+/* ---------- список инструментов ---------- */
+const FXSUB=[['maj','Мажоры'],['cross','Кроссы'],['exo','Экзотика'],['idx','Индексы'],['bn','Binance']];
+window.mxList=function(){const el=$('#mxlist');if(!el)return;const q=MKT.q,tab=MKT.tab,C=MKT.cats;let syms,note='';
+ let sub=$('#mxsub');if(!sub){sub=document.createElement('div');sub.id='mxsub';sub.className='mxsub';el.parentNode.insertBefore(sub,el)}
+ const showSub=tab==='fx'&&!q;sub.hidden=!showSub;
+ if(showSub)sub.innerHTML=FXSUB.map(t=>`<button data-a="mxsub" data-i="${t[0]}" class="${MKT.fxSub===t[0]?'on':''}">${t[1]}</button>`).join('');
+ if(q){const sp=MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,30),fu=MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,30),yc=YCAT.filter(c=>c.k.includes(q)).map(c=>c.s).slice(0,30);syms=[...yc,...sp,...fu];
+  const need=sp.filter(s=>!px[s]);if(need.length&&!MKT.fetching){MKT.fetching=1;mxFetch24(need).then(()=>{MKT.fetching=0;mxList()})}}
+ else if(tab==='fav')syms=mxFav();else if(tab==='crypto')syms=C.crypto;else if(tab==='fut')syms=C.fut;else if(tab==='com')syms=C.com;else if(tab==='stk')syms=mxStkSorted();
+ else syms=MKT.fxSub==='bn'?C.fx:YCAT.filter(c=>c.g===MKT.fxSub).map(c=>c.s);
+ if(!q){if(tab==='fx'){if(MKT.fxSub==='bn')note='Binance даёт только часть валютных пар к USDT. Цена показана как стоимость валюты в долларах (например JPY/USD). Классические пары вроде EUR/USD смотри во вкладках «Мажоры», «Кроссы» и «Экзотика».';
+   else if(MKT.yOk===false)note='Источник котировок для форекса и индексов не подключён. Разверни функцию market в Supabase (код в файле market-function.ts), и здесь появятся цены.';
+   else note='Форекс и индексы приходят из внешнего источника, данные могут запаздывать на несколько минут. Выходные и ночные часы на графике пропускаются.'}
+  if(tab==='stk')note='Это токенизированные фьючерсы на акции и ETF. Индекс Nasdaq 100 на Binance представлен ETF QQQ, если он есть в списке. Показаны самые активные, остальные ищи через поиск.';
+  if(tab==='com')note='Золото, серебро и сырьё торгуются как бессрочные фьючерсы. Токен PAXG повторяет цену золота.';
+  if(['fut','com','stk'].includes(tab)&&MKT.futOk===false)note='Фьючерсы Binance недоступны с этого адреса или в твоём регионе.'}
+ const fx=mxFx(),sy=mxSym(),st=el.scrollTop,fav=!q&&tab==='fav',head=fav?`<div class="mxlh"><span>Мой список · ${syms.length}/${MAXFAV}</span><button class="lk2" data-a="mxadd">+ Добавить</button></div>`:'';
+ el.innerHTML=head+(syms.length?syms.map(s=>{const y=isY(s),p=px[s],sb=mxSub(s),f=y?1:fx,sm=y?'':sy;return `<div class="mxrow ${s===MKT.sym?'sel':''}" data-a="mxsel" data-i="${s}">${icon(s)}<div class="n">${esc(lab(s))}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div><div class="pr">${p?sm+pxFmt(p.c*f,s):'…'}</div><div class="chg ${p&&p.ch<0?'neg':'pos'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':''}</div>${fav?`<button class="rm" data-a="mxrm" data-i="${s}" aria-label="Убрать из списка">×</button>`:''}</div>`}).join(''):'<div class="mu" style="padding:20px;line-height:1.5">'+(fav?'Список пуст. Нажми «+ Добавить» или звёздочку у графика, чтобы собрать свой список.':(q?'Ничего не найдено':'Здесь пока пусто'))+'</div>')+(note?`<div class="mxnote">${esc(note)}</div>`:'');
+ el.scrollTop=st;$$('.mxtabs button').forEach(b=>b.classList.toggle('on',b.dataset.i===tab&&!q));
+ const ys=syms.filter(isY);if(ys.length)yEnsure(ys)};
+
+window.mxHeadPx=function(){const e=$('#mxp');if(!e)return;const s=MKT.sym,y=isY(s),L=MKT.data[MKT.data.length-1],p=px[s],c=L?L.c:p?p.c:0,fx=y?1:mxFx(),sm=y?'':mxSym();
+ e.textContent=c?sm+pxFmt(c*fx,s):'…';
+ const g=$('#mxc');let chg=p?p.ch:null;if(y&&p&&p.pc&&c)chg=(c-p.pc)/p.pc*100;
+ if(g&&chg!=null){g.textContent=(chg>0?'+':'')+chg.toFixed(2)+'% '+(chg<0?'▼':'▲');g.className=chg<0?'neg':'pos'}
+ const t=$('#mxs2');if(t&&p&&p.h){const f=v=>sm+pxFmt(v*fx,s);
+  t.innerHTML=y?`<span>за день: макс <b>${f(p.h)}</b></span><span>мин <b>${f(p.l)}</b></span>${p.pc?`<span>закрытие вчера <b>${f(p.pc)}</b></span>`:''}`
+   :`<span>24ч макс <b>${f(p.h)}</b></span><span>мин <b>${f(p.l)}</b></span><span>объём <b>${shortN(p.q*fx)} ${MKT.cur==='USD'?'USDT':MKT.cur}</b></span>`}};
+
+window.mxHead=function(){const el=$('#mxt');if(!el)return;const fv=mxFav().includes(MKT.sym),c=YMAP.get(MKT.sym);
+ const FS='<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',CM='<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
+ GR='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
+ const badge=isF(MKT.sym)?'<span class="fch">фьючерс</span>':c?`<span class="fch">${c.t==='idx'?'индекс':'форекс'}</span>`:'';
+ el.innerHTML=`<button class="stb ${fv?'fav':''}" data-a="mxfav" aria-label="В мой список" title="В мой список">${ic('star')}</button><button class="symb" data-a="mxpick">${icon(MKT.sym,30)} <b>${esc(lab(MKT.sym))}</b>${badge}${ic('chev','s')}</button><div class="pxs"><b id="mxp"></b><span id="mxc"></span></div><div class="ivs">${['1m','5m','15m','1h','4h','1d'].map(v=>`<button class="${v===MKT.iv?'on':''}" data-a="mxiv" data-i="${v}">${v}</button>`).join('')}</div><div class="ivs">${[['vol','Объём'],['ma','MA20'],['ema','EMA50']].map(x=>`<button class="${MKT.ind[x[0]]?'on':''}" data-a="mxind" data-i="${x[0]}">${x[1]}</button>`).join('')}</div><div class="tbr"><button data-a="mxtype" aria-label="Тип графика" title="Тип графика: свечи, бары, линия…">${ic('markets')}</button><button data-a="mxset" aria-label="Настройки графика" title="Настройки графика">${GR}</button><button data-a="mxfs" aria-label="Во весь экран" title="Во весь экран">${FS}</button><button data-a="mxshot" aria-label="Снимок графика" title="Снимок графика">${CM}</button></div>`;mxHeadPx()};
+
+/* ---------- выбор инструмента ---------- */
+window.mxPicker=function(multi){const o=document.createElement('div');o.className='mo';o.innerHTML=`<div class="mb"><div class="u" style="margin-bottom:10px">${multi?'Мой список: добавь или убери пары':'Выбери инструмент'}</div><input class="in" id="mxq" placeholder="Поиск: BTC, EURUSD, SPX, XAU, TSLA…" autocomplete="off"><div class="gl" id="mxr"></div><button class="lnk" id="mxno">${multi?'Готово':'Закрыть'}</button></div>`;document.body.appendChild(o);
+ const draw=()=>{const q=$('#mxq').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),C=MKT.cats;let l;
+  if(q)l=[...YCAT.filter(c=>c.k.includes(q)).map(c=>c.s).slice(0,40),...MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,40),...MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,40)];
+  else l=[...C.crypto,...YCAT.filter(c=>c.g==='maj'||c.g==='idx').map(c=>c.s),...C.com,...C.fut,...mxStkSorted().slice(0,20),...C.fx];
+  l=[...new Set(l)].slice(0,120);const f=mxFav();
+  $('#mxr').innerHTML=l.map(s=>{const sb=mxSub(s);return `<div class="mxrow" data-s="${s}">${icon(s,26)}<div class="n">${esc(lab(s))}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div>${multi?`<span class="chk ${f.includes(s)?'on':''}">${f.includes(s)?'✓':'+'}</span>`:''}</div>`}).join('')||'<div class="mu">Ничего не найдено</div>'};draw();
+ $('#mxq').oninput=draw;o.onclick=e=>{const r=e.target.closest('[data-s]');
+  if(r){const s=r.dataset.s;if(multi){const f=mxFav(),k=f.indexOf(s);if(k>=0)f.splice(k,1);else if(f.length>=MAXFAV)return;else f.push(s);mxSaveFav();draw();mxList();mxHead();if(isY(s))yEnsure([s],true);else if(!px[s])mxFetch24([s]).then(mxList)}else{o.remove();A_.mxsel(s)}}
+  else if(e.target===o||e.target.id==='mxno')o.remove()};$('#mxq').focus()};
+
+/* ---------- панель настроек графика ---------- */
+const toast=t=>{const h=$('.mxcv');if(!h)return;let e=$('#mxtoast');if(!e){e=document.createElement('div');e.id='mxtoast';e.className='mxtoast';h.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1400)};
+function cfgHTML(T){
+ const c=(k,l)=>`<label class="cfr"><span>${l}</span><input type="color" data-k="${k}" value="${T[k]}"></label>`,
+ t=(k,l)=>`<label class="cfr"><span>${l}</span><input type="checkbox" data-k="${k}" ${T[k]?'checked':''}></label>`,
+ r=(k,l,a,b,s)=>`<label class="cfr"><span>${l}</span><input type="range" data-k="${k}" min="${a}" max="${b}" step="${s}" value="${T[k]}"></label>`;
+ return `<div class="cfh"><span>Настройки графика</span><button data-x="close" aria-label="Закрыть">×</button></div>
+<h4>Готовые стили</h4><div class="cfc">${Object.keys(PRE).map(k=>`<button data-p="${k}">${PRE[k].n}</button>`).join('')}</div>
+<h4>Тип графика</h4><div class="cfc">${TYPES.map(k=>`<button data-ty="${k}" class="${T.type===k?'on':''}">${TNAME2[k]}</button>`).join('')}</div>
+<h4>Свечи · рост</h4>${c('up','Тело')}${c('upB','Граница')}${c('upW','Фитиль')}
+<h4>Свечи · падение</h4>${c('dn','Тело')}${c('dnB','Граница')}${c('dnW','Фитиль')}
+${t('border','Рисовать границу свечей')}${c('line','Цвет линии и области')}
+<h4>Фон</h4>${c('bg','Цвет фона')}${t('grad','Градиент')}${c('bg2','Нижний цвет градиента')}
+<h4>Сетка и шкалы</h4>${t('gridH','Горизонтальные линии')}${t('gridV','Вертикальные линии')}${c('grid','Цвет сетки')}${c('text','Цвет подписей')}
+<h4>Прочее</h4>${t('lastLine','Линия последней цены')}${t('wm','Водяной знак')}${r('volA','Прозрачность объёма',.05,1,.05)}${c('cross','Цвет перекрестия')}${t('dash','Перекрестие пунктиром')}${c('tag','Фон меток на шкалах')}
+<h4>Индикаторы</h4>${c('ma','Цвет MA20')}${c('ema','Цвет EMA50')}${r('iw','Толщина линий',1,4,.5)}
+<h4>Инструменты рисования</h4><label class="cfr"><span>Цвет по умолчанию</span><input type="color" data-k="dc" value="${T.dc||PAL[MKT.ci%PAL.length]}"></label>${r('dw','Толщина линий',1,5,1)}
+<div class="cfb"><button data-x="reset">Сбросить</button><button class="p" data-x="close">Готово</button></div>`}
+function mxSettings(){let p=$('#cfgp');if(p){p.remove();return}
+ p=document.createElement('div');p.id='cfgp';p.className='cfgp';const T=cTheme();p.innerHTML=cfgHTML(T);document.body.appendChild(p);
+ const redraw=()=>{const sc=p.scrollTop;p.innerHTML=cfgHTML(MKT.T);p.scrollTop=sc;mxReq();mxTools()};
+ const onIn=e=>{const el=e.target,k=el.dataset.k;if(!k)return;const T=MKT.T;
+  const v=el.type==='checkbox'?el.checked:el.type==='range'?+el.value:el.value;
+  if(k==='up'||k==='dn'){const o=T[k];['B','W'].forEach(s=>{const kk=k+s;if(T[kk]===o){T[kk]=v;const i=p.querySelector(`[data-k="${kk}"]`);if(i)i.value=v}})}
+  T[k]=v;if(k==='grad'&&v&&T.bg2===T.bg)T.bg2='#1a1033';cSave();mxReq();if(k==='dc'||k==='dw')mxTools()};
+ p.oninput=onIn;p.onchange=onIn;
+ p.onclick=e=>{const b=e.target.closest('[data-p],[data-ty],[data-x]');if(!b)return;const T=MKT.T;
+  if(b.dataset.p){const q=PRE[b.dataset.p],keep={type:T.type,dc:T.dc,dw:T.dw,wm:T.wm,border:T.border};MKT.T=sane(Object.assign({},DEFT,q,{upB:q.up,dnB:q.dn,upW:q.up,dnW:q.dn},keep));cSave();redraw()}
+  else if(b.dataset.ty){T.type=b.dataset.ty;cSave();redraw()}
+  else if(b.dataset.x==='reset'){MKT.T=sane({});cSave();redraw()}
+  else if(b.dataset.x==='close')p.remove()}}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=$('#cfgp');if(p){p.remove();return}const c=$('#mxcard');if(c&&c.classList.contains('mxfs'))A_.mxfs()});
+
+/* ---------- полный экран ---------- */
+function fsOff(){const c=$('#mxcard');if(c)c.classList.remove('mxfs');document.body.classList.remove('mxfsb');if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){const c=$('#mxcard');if(c&&c.classList.contains('mxfs')){c.classList.remove('mxfs');document.body.classList.remove('mxfsb')}}setTimeout(mxReq,120)});
+
+/* ---------- действия ---------- */
+const _sel=A_.mxsel;
+Object.assign(A_,{
+ mxsel(s){if(!isY(s))return _sel(s);MKT.sym=s;MKT.view={n:90,off:0};MKT.cur2=null;MKT.ruler=null;mxHead();mxList();mxK();yEnsure([s],true)},
+ mxsub(i){MKT.fxSub=i;MKT.q='';const g=$('#gs');if(g)g.value='';mxList()},
+ mxset(){mxSettings()},
+ mxlive(){MKT.view.off=0;mxReq()},
+ mxcol(){const T=cTheme();T.dc='';cSave();MKT.ci++;mxTools()},
+ mxtype(){const T=cTheme(),k=TYPES[(TYPES.indexOf(T.type)+1)%TYPES.length];T.type=k;cSave();mxReq();toast(TNAME2[k])},
+ mxfs(){const c=$('#mxcard');if(!c)return;const on=!c.classList.contains('mxfs');c.classList.toggle('mxfs',on);document.body.classList.toggle('mxfsb',on);
+  if(on){try{if(document.documentElement.requestFullscreen&&!document.fullscreenElement)document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+  else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+  setTimeout(mxReq,60);setTimeout(mxReq,300)}});
+
+/* ---------- жесты: сдвиг вперёд и назад, масштаб, щипок ---------- */
+function bind(){const cv=$('#chcv');if(!cv)return;const box=cv.parentElement;
+ if(box&&!$('#mxlive')){const b=document.createElement('button');b.id='mxlive';b.className='mxlive';b.dataset.a='mxlive';b.hidden=true;b.textContent='К текущей цене ›';box.appendChild(b)}
+ const pts=new Map();let pinch=null;const od=cv.onpointerdown,ou=cv.onpointerup;
+ cv.onpointerdown=function(e){pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size===2){MKT.drag=null;MKT.cur2=null;const[a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,n:MKT.view.n};return}
+  return od.call(this,e)};
+ cv.onpointermove=function(e){if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  const r=cv.getBoundingClientRect(),q={x:e.clientX-r.left,y:e.clientY-r.top};MKT.hover=q;
+  if(pinch&&pts.size===2){const[a,b]=[...pts.values()],dd=Math.hypot(a.x-b.x,a.y-b.y)||1;MKT.view.n=clamp(pinch.n*pinch.d/dd,8,1500);mxReq();return}
+  const dg=MKT.drag,sc=MKT.sc;
+  if(dg&&sc){const dx=e.clientX-dg.x;dg.moved=Math.max(dg.moved,Math.abs(dx));MKT.view.off=Math.round(dg.off+dx/sc.bw)}
+  else if(MKT.cur2&&sc){const p=mxPt(q.x,q.y);if(MKT.cur2.k==='brush'){if(MKT.cur2.pts.length<500)MKT.cur2.pts.push(p)}else MKT.cur2.b=p}
+  mxReq()};
+ const up=function(e){pts.delete(e.pointerId);if(pts.size<2)pinch=null;return ou.call(this,e)};cv.onpointerup=up;cv.onpointercancel=up;
+ cv.onwheel=e=>{e.preventDefault();const sc=MKT.sc;if(!sc)return;const V=MKT.view;
+  if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.shiftKey){V.off=Math.round(V.off-(e.deltaX||e.deltaY)/sc.bw);mxReq();return}
+  const r=cv.getBoundingClientRect(),n0=Math.round(V.n),f=clamp((e.clientX-r.left-sc.pL)/(sc.bw*n0),0,1),Dl=MKT.data.length,anchor=(Dl-V.off-n0)+f*n0;
+  V.n=clamp(V.n*(e.deltaY>0?1.12:.89),8,1500);const n1=Math.round(V.n);V.off=Math.round(Dl-(anchor-f*n1+n1));mxReq()}}
+const _mount=mxMount;window.mxMount=function(){_mount();bind()};
+const _init=mxInit;window.mxInit=async function(){await _init();yStart()};
+const _stop=mxStop;window.mxStop=function(){_stop();clearInterval(MKT.yT);stopLive();fsOff();const p=$('#cfgp');if(p)p.remove()};
+})();
+
 </script>
 </body>
 </html>
