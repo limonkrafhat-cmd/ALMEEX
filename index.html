@@ -760,7 +760,7 @@ addEventListener('resize',fitVV);addEventListener('orientationchange',()=>setTim
 let teams=[],tsel=null,ttab='new',allT=false,btcH=[],teamErr='',tlast={};
 Object.assign(ICO,{markets:'<path d="M6 4v16M12 8v12M18 3v14"/><path d="M4 9h4M10 12h4M16 7h4"/>',grad:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/><path d="M22 9v6"/>',live:'<path d="M3 12h3l2-6 4 12 3-9 2 3h4"/>',book:'<path d="M3 5h7a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H3zM21 5h-7a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h7z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8M10 17h4"/>',more:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',sprout:'<path d="M12 21v-8M12 13c0-4 3-6 7-6 0 4-3 6-7 6zM12 15c0-3-2-5-6-5 0 3 2 5 6 5z"/>',play:'<circle cx="12" cy="12" r="9"/><path d="M10 9l5 3-5 3z"/>',bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',chev:'<path d="M6 9l6 6 6-6"/>',check:'<path d="M5 12l5 5 9-10"/>',uplus:'<circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M19 8v6M16 11h6"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>'});
 TABS.length=0;
-TABS.push(['feed','home','Главная'],['mk','markets','Рынки'],['fr','fr','Сообщества'],['tc','grad','Учительская'],['chat','chat','Чаты'],['live','live','Live Room'],['jr','jr','Журнал'],['ch','flag','Челленджи'],['cp','trophy','Соревнования'],['me','me','Профиль']);
+TABS.push(['feed','home','Главная'],['mk','markets','Рынки'],['fr','fr','Сообщества'],['tc','grad','Учительская'],['chat','chat','Чаты'],['jr','jr','Журнал'],['ch','flag','Челленджи'],['cp','trophy','Соревнования'],['me','me','Профиль']);
 const MAIN5=['feed','tc','chat','jr','me'];
 nav=function(){const it=t=>`<button class="nb ${t[0]===tab?'on':''}" data-t="${t[0]}"><span>${ic(t[1])}</span><em>${t[2]}</em></button>`;
 $('#sn').innerHTML=TABS.map(it).join('');
@@ -796,7 +796,6 @@ return `<div class="tw"><div class="thero">${CAP}<div class="tht"><h1>Учите
 const mkCards=()=>MK.map(([n,s])=>{const p=px[s];return `<div class="card mc2"><div class="mu">${n}</div><div class="big">${p?fmtP(p.c):'…'}</div><div class="${p?(p.ch<0?'neg':'pos'):'mu'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':'нет данных'}</div></div>`}).join('');
 V.mk=()=>`<div class="tw"><div class="sech"><div class="u" style="font-size:22px">Рынки</div></div><div class="mk2" id="mkp">${mkCards()}</div><div class="card mu" style="margin-top:14px;line-height:1.6">Цены обновляются онлайн с Binance. Золото показано через токен PAXG. Индекс NASDAQ и точный XAU/USD добавим позже: для них нужен платный источник данных.</div></div>`;
 const soon=(t,i,d)=>`<div class="tw"><div class="card" style="text-align:center;padding:48px 24px"><div class="soonic">${ic(i)}</div><div class="u" style="font-size:22px;margin:12px 0 6px">${t}</div><div class="mu" style="max-width:440px;margin:auto;line-height:1.6">${d}</div><div class="pill" style="display:inline-block;margin-top:16px">Скоро</div></div></div>`;
-V.live=()=>soon('Live Room','live','Живые торговые комнаты: учитель торгует в прямом эфире, ученики смотрят и задают вопросы. Пока для общих звонков есть группы: в чате группы кнопка «Позвонить».');
 V.cp=()=>soon('Соревнования','trophy','Соревнования трейдеров с рейтингом по результатам журнала.');
 V.fr=()=>`<div class="w"><div class="sech"><div class="u" style="font-size:22px">Сообщества</div></div><input class="in" id="fs" placeholder="Введи ник, например alex_trade"><div id="plist"><div class="card sk"></div></div></div>`;
 mkDraw=function(){const e=$('#mk');if(e)e.innerHTML=mkHtml();const m=$('#mkp');if(m)m.innerHTML=mkCards();
@@ -1221,6 +1220,7 @@ body.mxfsb .bnav{display:none!important}
 .cfc button.on{background:#4c1fb0;color:#fff}
 .cfb{display:flex;gap:8px;margin-top:14px}.cfb button{flex:1;padding:10px;border-radius:12px;background:#1a1033;color:#fff;font-weight:600}.cfb .p{background:#6d28ff}
 
+.mxmore{display:block;width:calc(100% - 24px);margin:10px 12px;padding:11px;border-radius:12px;background:#1a1033;color:#cbbff0;font-weight:600;font-size:14px}
 </style>
 <script id="almex-charts">
 /* ===== ALMEX · графики v2: настройки как в TradingView, форекс и индексы, будущее/прошлое, полный экран ===== */
@@ -1243,28 +1243,37 @@ const addFx=(g,list)=>list.forEach(p=>{const a=p.slice(0,3),b=p.slice(3);YCAT.pu
 addFx('maj',['EURUSD','GBPUSD','USDJPY','USDCHF','AUDUSD','USDCAD','NZDUSD']);
 addFx('cross',['EURGBP','EURJPY','EURCHF','EURAUD','EURCAD','EURNZD','GBPJPY','GBPCHF','GBPAUD','GBPCAD','GBPNZD','AUDJPY','AUDCHF','AUDCAD','AUDNZD','CADJPY','CADCHF','CHFJPY','NZDJPY','NZDCHF','NZDCAD']);
 addFx('exo',['USDTRY','USDZAR','USDMXN','USDPLN','USDSEK','USDNOK','USDDKK','USDCZK','USDHUF','USDSGD','USDHKD','USDCNY','USDINR','USDTHB','USDBRL','USDKZT','EURTRY','EURPLN','EURSEK','EURNOK','EURCZK','EURHUF']);
-[['^GSPC','SPX','S&P 500 · США','us'],['^NDX','NDX','Nasdaq 100 · США','us'],['^DJI','DJI','Dow Jones · США','us'],['^RUT','RUT','Russell 2000 · США','us'],['^VIX','VIX','Индекс волатильности VIX','us'],['DX-Y.NYB','DXY','Индекс доллара США','us'],
- ['^GDAXI','DAX','DAX 40 · Германия','de'],['^FTSE','FTSE','FTSE 100 · Великобритания','gb'],['^FCHI','CAC','CAC 40 · Франция','fr'],['^STOXX50E','SX5E','Euro Stoxx 50 · Еврозона','eu'],['^IBEX','IBEX','IBEX 35 · Испания','es'],
- ['^N225','N225','Nikkei 225 · Япония','jp'],['^HSI','HSI','Hang Seng · Гонконг','hk'],['000001.SS','SSEC','Shanghai Composite · Китай','cn'],['^AXJO','AXJO','S&P/ASX 200 · Австралия','au'],['^KS11','KOSPI','KOSPI · Южная Корея','kr'],
- ['^BSESN','SENSEX','BSE Sensex · Индия','in'],['^NSEI','NIFTY','Nifty 50 · Индия','in'],['^GSPTSE','TSX','S&P/TSX · Канада','ca'],['^BVSP','IBOV','Bovespa · Бразилия','br']
-].forEach(r=>YCAT.push({s:'Y:'+r[0],y:r[0],l:r[1],n:r[2],g:'idx',t:'idx',cc:r[3],k:(r[1]+r[2].split(' ·')[0]).toUpperCase().replace(/[^A-Z0-9]/g,'')}));
+[['ES=F','US500','S&P 500 · фьючерс E-mini','us','SPX500 SP500 SNP500 SANDP500 SPX ES','us'],['NQ=F','NAS100','Nasdaq 100 · фьючерс E-mini','us','US100 NASDAQ100 NASDAQ NDX NQ','us'],['YM=F','US30','Dow Jones · фьючерс E-mini','us','DJI DOW DOWJONES WS30 YM','us'],['RTY=F','US2000','Russell 2000 · фьючерс E-mini','us','RUT RUSSELL2000 RTY','us'],
+ ['^GSPC','SPX','S&P 500 · кэш-индекс','us','SP500 SNP500 SPX500','us'],['^NDX','NDX','Nasdaq 100 · кэш-индекс','us','NAS100 US100','us'],['^DJI','DJI','Dow Jones · кэш-индекс','us','US30 DOW','us'],['^RUT','RUT','Russell 2000 · кэш-индекс','us','US2000','us'],['^IXIC','COMP','Nasdaq Composite','us','IXIC NASDAQCOMP','us'],['^NYA','NYA','NYSE Composite','us','NYSE','us'],['^MID','MID','S&P MidCap 400','us','SP400 MIDCAP','us'],['^OEX','OEX','S&P 100','us','SP100','us'],['^SOX','SOX','Philadelphia Semiconductor','us','SEMICONDUCTOR CHIPS','us'],['^DJT','DJT','Dow Jones Transportation','us','DOWTRANSPORT','us'],['^VIX','VIX','Индекс волатильности VIX','us','','us'],['DX-Y.NYB','DXY','Индекс доллара США','us','USDX','us'],
+ ['^GDAXI','GER40','DAX 40 · Германия','de','DAX DE40 GER30 DE30','eu'],['^MDAXI','MDAX','MDAX · Германия','de','','eu'],['^TECDAX','TECDAX','TecDAX · Германия','de','','eu'],['^FTSE','UK100','FTSE 100 · Великобритания','gb','FTSE','eu'],['^FTMC','UK250','FTSE 250 · Великобритания','gb','FTSE250','eu'],['^FCHI','FRA40','CAC 40 · Франция','fr','CAC CAC40 FR40','eu'],['^STOXX50E','EU50','Euro Stoxx 50 · Еврозона','eu','SX5E STOXX50 ESTX50','eu'],['^STOXX','STOXX600','STOXX Europe 600','eu','SXXP EU600','eu'],['^IBEX','ESP35','IBEX 35 · Испания','es','IBEX IBEX35','eu'],['FTSEMIB.MI','ITA40','FTSE MIB · Италия','it','FTSEMIB MIB','eu'],['^AEX','NLD25','AEX · Нидерланды','nl','AEX','eu'],['^BFX','BEL20','BEL 20 · Бельгия','be','BFX','eu'],['^SSMI','SUI20','SMI · Швейцария','ch','SMI SWISS','eu'],['^ATX','AUT20','ATX · Австрия','at','ATX','eu'],['^OMXS30','SWE30','OMX Stockholm 30 · Швеция','se','OMXS30','eu'],['IMOEX.ME','IMOEX','Индекс Мосбиржи · Россия','ru','MOEX RUSSIA','eu'],['XU100.IS','TUR100','BIST 100 · Турция','tr','XU100 BIST','eu'],
+ ['^N225','JP225','Nikkei 225 · Япония','jp','N225 NIKKEI JPN225','as'],['^HSI','HK50','Hang Seng · Гонконг','hk','HSI HANGSENG','as'],['000001.SS','SHCOMP','Shanghai Composite · Китай','cn','SSEC SHANGHAI CHINA','as'],['399001.SZ','SZCOMP','Shenzhen Component · Китай','cn','SHENZHEN','as'],['000300.SS','CSI300','CSI 300 · Китай','cn','','as'],['^TWII','TWSE','Taiwan Weighted · Тайвань','tw','TAIEX','as'],['^KS11','KOSPI','KOSPI · Южная Корея','kr','KS11 KOR200','as'],['^KQ11','KOSDAQ','KOSDAQ · Южная Корея','kr','','as'],
+ ['^BSESN','SENSEX','BSE Sensex · Индия','in','','as'],['^NSEI','INDIA50','Nifty 50 · Индия','in','NIFTY NIFTY50','as'],['^NSEBANK','BANKNIFTY','Bank Nifty · Индия','in','NIFTYBANK','as'],['^STI','STI','Straits Times · Сингапур','sg','SINGAPORE','as'],['^JKSE','JKSE','Jakarta Composite · Индонезия','id','IDX','as'],['^KLSE','KLCI','FTSE Bursa Malaysia KLCI','my','MALAYSIA','as'],['SET.BK','SET','SET · Таиланд','th','THAILAND','as'],
+ ['^AXJO','AUS200','S&P/ASX 200 · Австралия','au','AXJO ASX200','as'],['^AORD','AORD','All Ordinaries · Австралия','au','','as'],['^NZ50','NZ50','NZX 50 · Новая Зеландия','nz','','as'],
+ ['^GSPTSE','CAN60','S&P/TSX · Канада','ca','TSX','ot'],['^BVSP','IBOV','Bovespa · Бразилия','br','BOVESPA','ot'],['^MXX','MEXBOL','IPC · Мексика','mx','IPC MEXICO','ot'],['^MERV','MERVAL','Merval · Аргентина','ar','','ot'],['^IPSA','IPSA','IPSA · Чили','cl','','ot'],
+ ['^TA125.TA','TA125','Tel Aviv 125 · Израиль','il','','ot'],['^TASI.SR','TASI','Tadawul · Саудовская Аравия','sa','SAUDI','ot'],['^CASE30','EGX30','EGX 30 · Египет','eg','EGYPT','ot']
+].forEach(r=>YCAT.push({s:'Y:'+r[0],y:r[0],l:r[1],n:r[2],g:'idx',t:'idx',cc:r[3],reg:r[5],k:(r[1]+' '+r[4]+' '+r[2].split(' ·')[0]).toUpperCase().replace(/[^A-Z0-9]/g,'')}));
+[['GC=F','XAUUSD','Золото','GOLD GC','#b8860b','#f5b942','Au'],['SI=F','XAGUSD','Серебро','SILVER SI','#6b7280','#cbd5e1','Ag'],['PL=F','XPTUSD','Платина','PLATINUM PL','#4b5563','#9ca3af','Pt'],['HG=F','COPPER','Медь','HG','#9a3412','#fb923c','Cu'],
+ ['CL=F','USOIL','Нефть WTI','WTI CL OIL CRUDE','#111827','#4b5563','Oil'],['BZ=F','UKOIL','Нефть Brent','BRENT BZ OIL','#111827','#6b7280','Br'],['NG=F','NATGAS','Природный газ','GAS NG','#075985','#38bdf8','Gas']
+].forEach(r=>YCAT.push({s:'Y:'+r[0],y:r[0],l:r[1],n:r[2]+' · фьючерс',g:'com',t:'com',gd:[r[4],r[5],r[6]],k:(r[1]+' '+r[3]+' '+r[2]).toUpperCase().replace(/[^A-Z0-9]/g,'')}));
+[['AAPL','Apple'],['MSFT','Microsoft'],['NVDA','NVIDIA'],['TSLA','Tesla'],['AMZN','Amazon'],['GOOGL','Alphabet (Google)'],['META','Meta'],['NFLX','Netflix'],['AMD','AMD'],['INTC','Intel'],['AVGO','Broadcom'],['ORCL','Oracle'],['BABA','Alibaba'],['COIN','Coinbase'],['MSTR','MicroStrategy'],['PLTR','Palantir'],['UBER','Uber'],['DIS','Disney'],['BA','Boeing'],['JPM','JPMorgan'],['V','Visa'],['KO','Coca-Cola'],['NKE','Nike'],['XOM','Exxon Mobil'],['SPY','ETF S&P 500'],['QQQ','ETF Nasdaq 100']
+].forEach(r=>YCAT.push({s:'Y:'+r[0],y:r[0],l:r[0],n:r[1]+' · акция США',g:'stk',t:'stk',gd:['#4c1fb0','#7c3aed',r[0].slice(0,4)],k:(r[0]+' '+r[1]).toUpperCase().replace(/[^A-Z0-9]/g,'')}));
 const YMAP=new Map(YCAT.map(c=>[c.s,c]));
 
 /* ---------- обёртки над существующими функциями: для Y-символов своя логика ---------- */
 const _lab=lab,_pxFmt=pxFmt,_icon=icon,_mxSub=mxSub;
 window.lab=function(s){const c=YMAP.get(s);return c?c.l:_lab(s)};
 window.pxFmt=function(v,s){const c=YMAP.get(s||MKT.sym);if(!c)return _pxFmt(v,s);if(!isFinite(v))return '…';
- if(c.t==='idx')return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+ if(c.t!=='fx')return v.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  return v.toFixed(v>=1000?2:v>=100?3:v>=10?4:5)};
 const fl=(cc,z)=>imgCoin(FLU+cc+'.svg',z,'#1a1033','');
-window.icon=function(s,z=28){const c=YMAP.get(s);if(!c)return _icon(s,z);
+window.icon=function(s,z=28){const c=YMAP.get(s);if(!c){const m=MKT.fmeta&&MKT.fmeta[s];if(!m||m.type==='COIN'){const t=s.replace(/^(1000000|10000|1000)(?=[A-Z])/,'');if(t!==s)return _icon(t,z)}return _icon(s,z)}
  if(c.t==='fx'){const q=Math.round(z*.78);return `<span class="pairi">${fl(CC[c.a],q)}${fl(CC[c.b],q)}</span>`}
- return fl(c.cc,z)};
+ return c.cc?fl(c.cc,z):imgCoin(gradDot(c.gd[0],c.gd[1],c.gd[2],'#fff'),z,'transparent','')};
 window.mxSub=function(s){const c=YMAP.get(s);return c?c.n:_mxSub(s)};
 
 /* ---------- тема графика (у каждого пользователя своя) ---------- */
 const TYPES=['c','h','b','ha','l','a'],TNAME2={c:'Свечи',h:'Пустые свечи',b:'Бары',ha:'Heikin Ashi',l:'Линия',a:'Область'};
-const DEFT={bg:'#0b0716',bg2:'#1a1033',grad:false,grid:'#1d1338',gridH:true,gridV:true,text:'#9a8fc0',up:'#22c55e',dn:'#ef4444',upB:'#22c55e',dnB:'#ef4444',upW:'#22c55e',dnW:'#ef4444',border:false,type:'c',line:'#a78bfa',cross:'#6b5a99',dash:true,tag:'#3b2a73',lastLine:true,volA:.32,wm:false,ma:'#f5b942',ema:'#38bdf8',iw:1.5,dc:'',dw:2};
+const DEFT={bg:'#131722',bg2:'#1c2030',grad:false,grid:'#2a2e39',gridH:true,gridV:true,text:'#787b86',up:'#089981',dn:'#f23645',upB:'#089981',dnB:'#f23645',upW:'#089981',dnW:'#f23645',border:false,type:'c',line:'#2962ff',cross:'#758696',dash:true,tag:'#363a45',lastLine:true,volA:.32,wm:false,ma:'#ff9800',ema:'#2962ff',iw:1.5,dc:'',dw:2};
 const COLK=['bg','bg2','grid','text','up','dn','upB','dnB','upW','dnW','line','cross','tag','ma','ema'],HEX=/^#[0-9a-f]{6}$/i;
 const PRE={
  almex:{n:'Almex',bg:'#0b0716',grid:'#1d1338',text:'#9a8fc0',up:'#22c55e',dn:'#ef4444',line:'#a78bfa',cross:'#6b5a99',tag:'#3b2a73',ma:'#f5b942',ema:'#38bdf8'},
@@ -1417,29 +1426,46 @@ async function yEnsure(list,force){const now=Date.now(),need=list.filter(s=>YMAP
   MKT.yFail=0;mxList();mxHeadPx()}
  catch(e){MKT.yOk=false;MKT.yFail=Date.now();mxList()}
  finally{MKT.yBusy=false}}
-function visibleY(){const a=new Set(mxFav().filter(isY));if(isY(MKT.sym))a.add(MKT.sym);if(!MKT.q&&MKT.tab==='fx'&&MKT.fxSub!=='bn')YCAT.filter(c=>c.g===MKT.fxSub).forEach(c=>a.add(c.s));return[...a]}
-function yStart(){clearInterval(MKT.yT);MKT.yT=setInterval(()=>{if(document.hidden)return;if(MKT.yOk===false&&Date.now()-MKT.yFail<60000)return;yEnsure(visibleY(),true)},20000);yEnsure(visibleY(),true)}
+function visibleY(){const a=new Set(mxFav().filter(isY));if(isY(MKT.sym))a.add(MKT.sym);if(!MKT.q&&MKT.tab==='fx'&&MKT.fxSub!=='bn')YCAT.filter(c=>c.g===MKT.fxSub).forEach(c=>a.add(c.s));if(!MKT.q&&['idx','com','stk'].includes(MKT.tab))YCAT.filter(c=>c.g===MKT.tab).forEach(c=>a.add(c.s));return[...a]}
+function yStart(){clearInterval(MKT.bT);MKT.bT=setInterval(()=>{if(document.hidden)return;if(MKT.tab==='crypto')fetchAllSpot().then(()=>mxList());else if(['fut','com','stk'].includes(MKT.tab)&&MKT.futOk)mxFetchF().then(()=>mxList())},20000);clearInterval(MKT.yT);MKT.yT=setInterval(()=>{if(document.hidden)return;if(MKT.yOk===false&&Date.now()-MKT.yFail<60000)return;yEnsure(visibleY(),true)},20000);yEnsure(visibleY(),true)}
 
 /* ---------- список инструментов ---------- */
-const FXSUB=[['maj','Мажоры'],['cross','Кроссы'],['exo','Экзотика'],['idx','Индексы'],['bn','Binance']];
+const FXSUB=[['maj','Мажоры'],['cross','Кроссы'],['exo','Экзотика'],['bn','Binance']];
+if(!MXTABS.some(t=>t[0]==='idx'))MXTABS.splice(MXTABS.findIndex(t=>t[0]==='fx'),0,['idx','Индексы']);
+const IDXSUB=[['all','Все'],['us','США'],['eu','Европа'],['as','Азия'],['ot','Другие']];Object.assign(MKT,{idxSub:'all',lim:60,limKey:''});
+const byVol=a=>a.map((s,i)=>[s,i]).sort((x,y)=>(((px[y[0]]||{}).q||0)-((px[x[0]]||{}).q||0))||x[1]-y[1]).map(x=>x[0]);
+const spotAll=()=>{if(!MKT._ss||MKT._ssn!==MKT.all.length){MKT._ss=MKT.all.filter(s=>!FXS.has(mxBase(s))&&mxBase(s)!=='PAXG');MKT._ssn=MKT.all.length}return MKT._ss};
+async function fetchAllSpot(){try{const r=await fetch(BN+'ticker/24hr?type=MINI'),a=await r.json();if(!Array.isArray(a))return;
+ if(!MKT._set||MKT._setn!==MKT.all.length){MKT._set=new Set(MKT.all);MKT._setn=MKT.all.length}
+ a.forEach(x=>{if(!MKT._set.has(x.symbol))return;const o=+x.openPrice,c=+x.lastPrice;px[x.symbol]={c,ch:o?(c-o)/o*100:0,h:+x.highPrice,l:+x.lowPrice,q:+x.quoteVolume}});MKT.spotAt=Date.now()}catch(e){}}
 window.mxList=function(){const el=$('#mxlist');if(!el)return;const q=MKT.q,tab=MKT.tab,C=MKT.cats;let syms,note='';
  let sub=$('#mxsub');if(!sub){sub=document.createElement('div');sub.id='mxsub';sub.className='mxsub';el.parentNode.insertBefore(sub,el)}
- const showSub=tab==='fx'&&!q;sub.hidden=!showSub;
- if(showSub)sub.innerHTML=FXSUB.map(t=>`<button data-a="mxsub" data-i="${t[0]}" class="${MKT.fxSub===t[0]?'on':''}">${t[1]}</button>`).join('');
- if(q){const sp=MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,30),fu=MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,30),yc=YCAT.filter(c=>c.k.includes(q)).map(c=>c.s).slice(0,30);syms=[...yc,...sp,...fu];
+ const subs=tab==='fx'?FXSUB:tab==='idx'?IDXSUB:null,cur=tab==='fx'?MKT.fxSub:MKT.idxSub;
+ sub.hidden=!(subs&&!q);if(subs&&!q)sub.innerHTML=subs.map(t=>`<button data-a="mxsub" data-i="${t[0]}" class="${cur===t[0]?'on':''}">${t[1]}</button>`).join('');
+ const key=tab+'|'+q+'|'+cur;if(MKT.limKey!==key){MKT.limKey=key;MKT.lim=60;el.scrollTop=0}
+ if(q){const sp=MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,60),fu=MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,60),yc=YCAT.filter(c=>c.k.includes(q)).map(c=>c.s).slice(0,60);syms=[...yc,...sp,...fu];
   const need=sp.filter(s=>!px[s]);if(need.length&&!MKT.fetching){MKT.fetching=1;mxFetch24(need).then(()=>{MKT.fetching=0;mxList()})}}
- else if(tab==='fav')syms=mxFav();else if(tab==='crypto')syms=C.crypto;else if(tab==='fut')syms=C.fut;else if(tab==='com')syms=C.com;else if(tab==='stk')syms=mxStkSorted();
+ else if(tab==='fav')syms=mxFav();
+ else if(tab==='crypto'){syms=byVol(spotAll());if(!MKT.spotAt&&!MKT.spotBusy){MKT.spotBusy=1;fetchAllSpot().then(()=>{MKT.spotBusy=0;mxList()})}}
+ else if(tab==='fut')syms=byVol(MKT.futAll.filter(k=>MKT.fmeta[k]&&MKT.fmeta[k].type==='COIN'));
+ else if(tab==='idx')syms=YCAT.filter(c=>c.g==='idx'&&(MKT.idxSub==='all'||c.reg===MKT.idxSub)).map(c=>c.s);
+ else if(tab==='com')syms=[...YCAT.filter(c=>c.g==='com').map(c=>c.s),...byVol(C.com||[])];
+ else if(tab==='stk')syms=[...YCAT.filter(c=>c.g==='stk').map(c=>c.s),...byVol(C.stk||[])];
  else syms=MKT.fxSub==='bn'?C.fx:YCAT.filter(c=>c.g===MKT.fxSub).map(c=>c.s);
  if(!q){if(tab==='fx'){if(MKT.fxSub==='bn')note='Binance даёт только часть валютных пар к USDT. Цена показана как стоимость валюты в долларах (например JPY/USD). Классические пары вроде EUR/USD смотри во вкладках «Мажоры», «Кроссы» и «Экзотика».';
-   else if(MKT.yOk===false)note='Источник котировок для форекса и индексов не подключён. Разверни функцию market в Supabase (код в файле market-function.ts), и здесь появятся цены.';
-   else note='Форекс и индексы приходят из внешнего источника, данные могут запаздывать на несколько минут. Выходные и ночные часы на графике пропускаются.'}
-  if(tab==='stk')note='Это токенизированные фьючерсы на акции и ETF. Индекс Nasdaq 100 на Binance представлен ETF QQQ, если он есть в списке. Показаны самые активные, остальные ищи через поиск.';
-  if(tab==='com')note='Золото, серебро и сырьё торгуются как бессрочные фьючерсы. Токен PAXG повторяет цену золота.';
-  if(['fut','com','stk'].includes(tab)&&MKT.futOk===false)note='Фьючерсы Binance недоступны с этого адреса или в твоём регионе.'}
- const fx=mxFx(),sy=mxSym(),st=el.scrollTop,fav=!q&&tab==='fav',head=fav?`<div class="mxlh"><span>Мой список · ${syms.length}/${MAXFAV}</span><button class="lk2" data-a="mxadd">+ Добавить</button></div>`:'';
- el.innerHTML=head+(syms.length?syms.map(s=>{const y=isY(s),p=px[s],sb=mxSub(s),f=y?1:fx,sm=y?'':sy;return `<div class="mxrow ${s===MKT.sym?'sel':''}" data-a="mxsel" data-i="${s}">${icon(s)}<div class="n">${esc(lab(s))}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div><div class="pr">${p?sm+pxFmt(p.c*f,s):'…'}</div><div class="chg ${p&&p.ch<0?'neg':'pos'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':''}</div>${fav?`<button class="rm" data-a="mxrm" data-i="${s}" aria-label="Убрать из списка">×</button>`:''}</div>`}).join(''):'<div class="mu" style="padding:20px;line-height:1.5">'+(fav?'Список пуст. Нажми «+ Добавить» или звёздочку у графика, чтобы собрать свой список.':(q?'Ничего не найдено':'Здесь пока пусто'))+'</div>')+(note?`<div class="mxnote">${esc(note)}</div>`:'');
+   else if(MKT.yOk===false)note='Источник котировок для форекса и индексов не подключён. Разверни функцию в Supabase (код в файле market-function.ts), и здесь появятся цены.';
+   else note='Форекс приходит из внешнего источника. Свечи могут немного отличаться от TradingView: другой поставщик данных и другие границы торговых сессий.'}
+  if(tab==='idx')note=MKT.yOk===false?'Источник котировок не подключён: проверь функцию в Supabase.':'Названия как у брокеров: NAS100, US500 (SPX500), US30, GER40 и другие. Фьючерсы E-mini идут почти круглосуточно, как CFD у брокеров, кэш-индексы только в часы биржи. Свечи могут немного отличаться от TradingView: другой поставщик данных.';
+  if(tab==='stk')note='Сверху обычные акции США и ETF (данные могут запаздывать), ниже все токенизированные фьючерсы Binance.';
+  if(tab==='com')note='Сверху фьючерсы на золото, серебро, нефть и газ из внешнего источника, ниже бессрочные фьючерсы Binance. Токен PAXG повторяет цену золота.';
+  if(tab==='fut'&&MKT.futOk===false)note='Фьючерсы Binance недоступны с этого адреса или в твоём регионе.'}
+ const total=syms.length;MKT.total=total;const shown=syms.slice(0,MKT.lim);
+ const fx=mxFx(),sy=mxSym(),st=el.scrollTop,fav=!q&&tab==='fav',head=fav?`<div class="mxlh"><span>Мой список · ${syms.length}/${MAXFAV}</span><button class="lk2" data-a="mxadd">+ Добавить</button></div>`:(total>30?`<div class="mxlh"><span>Всего: ${total}</span></div>`:'');
+ el.innerHTML=head+(shown.length?shown.map(s=>{const y=isY(s),p=px[s],sb=mxSub(s),f=y?1:fx,sm=y?'':sy;return `<div class="mxrow ${s===MKT.sym?'sel':''}" data-a="mxsel" data-i="${s}">${icon(s)}<div class="n">${esc(lab(s))}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div><div class="pr">${p?sm+pxFmt(p.c*f,s):'…'}</div><div class="chg ${p&&p.ch<0?'neg':'pos'}">${p?(p.ch>0?'+':'')+p.ch.toFixed(2)+'%':''}</div>${fav?`<button class="rm" data-a="mxrm" data-i="${s}" aria-label="Убрать из списка">×</button>`:''}</div>`}).join(''):'<div class="mu" style="padding:20px;line-height:1.5">'+(fav?'Список пуст. Нажми «+ Добавить» или звёздочку у графика, чтобы собрать свой список.':(q?'Ничего не найдено':'Здесь пока пусто'))+'</div>')
+  +(total>shown.length?`<button class="mxmore" data-a="mxmore">Показать ещё · ${total-shown.length}</button>`:'')+(note?`<div class="mxnote">${esc(note)}</div>`:'');
  el.scrollTop=st;$$('.mxtabs button').forEach(b=>b.classList.toggle('on',b.dataset.i===tab&&!q));
- const ys=syms.filter(isY);if(ys.length)yEnsure(ys)};
+ if(!el._sc){el._sc=1;el.addEventListener('scroll',()=>{if(MKT.limBusy||MKT.lim>=(MKT.total||0))return;if(el.scrollTop+el.clientHeight>el.scrollHeight-260){MKT.limBusy=1;MKT.lim+=60;mxList();setTimeout(()=>{MKT.limBusy=0},150)}})}
+ const ys=shown.filter(isY);if(ys.length)yEnsure(ys)};
 
 window.mxHeadPx=function(){const e=$('#mxp');if(!e)return;const s=MKT.sym,y=isY(s),L=MKT.data[MKT.data.length-1],p=px[s],c=L?L.c:p?p.c:0,fx=y?1:mxFx(),sm=y?'':mxSym();
  e.textContent=c?sm+pxFmt(c*fx,s):'…';
@@ -1452,14 +1478,14 @@ window.mxHeadPx=function(){const e=$('#mxp');if(!e)return;const s=MKT.sym,y=isY(
 window.mxHead=function(){const el=$('#mxt');if(!el)return;const fv=mxFav().includes(MKT.sym),c=YMAP.get(MKT.sym);
  const FS='<svg class="ic" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',CM='<svg class="ic" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>',
  GR='<svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3 1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8 1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>';
- const badge=isF(MKT.sym)?'<span class="fch">фьючерс</span>':c?`<span class="fch">${c.t==='idx'?'индекс':'форекс'}</span>`:'';
+ const badge=isF(MKT.sym)?'<span class="fch">фьючерс</span>':c?`<span class="fch">${c.t==='idx'?'индекс':c.t==='com'?'сырьё':c.t==='stk'?'акция':'форекс'}</span>`:'';
  el.innerHTML=`<button class="stb ${fv?'fav':''}" data-a="mxfav" aria-label="В мой список" title="В мой список">${ic('star')}</button><button class="symb" data-a="mxpick">${icon(MKT.sym,30)} <b>${esc(lab(MKT.sym))}</b>${badge}${ic('chev','s')}</button><div class="pxs"><b id="mxp"></b><span id="mxc"></span></div><div class="ivs">${['1m','5m','15m','1h','4h','1d'].map(v=>`<button class="${v===MKT.iv?'on':''}" data-a="mxiv" data-i="${v}">${v}</button>`).join('')}</div><div class="ivs">${[['vol','Объём'],['ma','MA20'],['ema','EMA50']].map(x=>`<button class="${MKT.ind[x[0]]?'on':''}" data-a="mxind" data-i="${x[0]}">${x[1]}</button>`).join('')}</div><div class="tbr"><button data-a="mxtype" aria-label="Тип графика" title="Тип графика: свечи, бары, линия…">${ic('markets')}</button><button data-a="mxset" aria-label="Настройки графика" title="Настройки графика">${GR}</button><button data-a="mxfs" aria-label="Во весь экран" title="Во весь экран">${FS}</button><button data-a="mxshot" aria-label="Снимок графика" title="Снимок графика">${CM}</button></div>`;mxHeadPx()};
 
 /* ---------- выбор инструмента ---------- */
-window.mxPicker=function(multi){const o=document.createElement('div');o.className='mo';o.innerHTML=`<div class="mb"><div class="u" style="margin-bottom:10px">${multi?'Мой список: добавь или убери пары':'Выбери инструмент'}</div><input class="in" id="mxq" placeholder="Поиск: BTC, EURUSD, SPX, XAU, TSLA…" autocomplete="off"><div class="gl" id="mxr"></div><button class="lnk" id="mxno">${multi?'Готово':'Закрыть'}</button></div>`;document.body.appendChild(o);
+window.mxPicker=function(multi){const o=document.createElement('div');o.className='mo';o.innerHTML=`<div class="mb"><div class="u" style="margin-bottom:10px">${multi?'Мой список: добавь или убери пары':'Выбери инструмент'}</div><input class="in" id="mxq" placeholder="Поиск: BTC, EURUSD, NAS100, US500, XAU, TSLA…" autocomplete="off"><div class="gl" id="mxr"></div><button class="lnk" id="mxno">${multi?'Готово':'Закрыть'}</button></div>`;document.body.appendChild(o);
  const draw=()=>{const q=$('#mxq').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),C=MKT.cats;let l;
   if(q)l=[...YCAT.filter(c=>c.k.includes(q)).map(c=>c.s).slice(0,40),...MKT.all.filter(s=>mxBase(s).includes(q)).slice(0,40),...MKT.futAll.filter(s=>mxBase(s).includes(q)).slice(0,40)];
-  else l=[...C.crypto,...YCAT.filter(c=>c.g==='maj'||c.g==='idx').map(c=>c.s),...C.com,...C.fut,...mxStkSorted().slice(0,20),...C.fx];
+  else l=[...C.crypto,...YCAT.filter(c=>c.g==='maj'||c.g==='idx'||c.g==='com').map(c=>c.s),...C.com,...C.fut,...mxStkSorted().slice(0,20),...C.fx];
   l=[...new Set(l)].slice(0,120);const f=mxFav();
   $('#mxr').innerHTML=l.map(s=>{const sb=mxSub(s);return `<div class="mxrow" data-s="${s}">${icon(s,26)}<div class="n">${esc(lab(s))}${sb?`<div class="sb">${esc(sb)}</div>`:''}</div>${multi?`<span class="chk ${f.includes(s)?'on':''}">${f.includes(s)?'✓':'+'}</span>`:''}</div>`}).join('')||'<div class="mu">Ничего не найдено</div>'};draw();
  $('#mxq').oninput=draw;o.onclick=e=>{const r=e.target.closest('[data-s]');
@@ -1504,10 +1530,12 @@ function fsOff(){const c=$('#mxcard');if(c)c.classList.remove('mxfs');document.b
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){const c=$('#mxcard');if(c&&c.classList.contains('mxfs')){c.classList.remove('mxfs');document.body.classList.remove('mxfsb')}}setTimeout(mxReq,120)});
 
 /* ---------- действия ---------- */
-const _sel=A_.mxsel;
+const _sel=A_.mxsel,_tab=A_.mxtab;
 Object.assign(A_,{
  mxsel(s){if(!isY(s))return _sel(s);MKT.sym=s;MKT.view={n:90,off:0};MKT.cur2=null;MKT.ruler=null;mxHead();mxList();mxK();yEnsure([s],true)},
- mxsub(i){MKT.fxSub=i;MKT.q='';const g=$('#gs');if(g)g.value='';mxList()},
+ mxsub(i){if(MKT.tab==='idx')MKT.idxSub=i;else MKT.fxSub=i;MKT.q='';const g=$('#gs');if(g)g.value='';mxList()},
+ mxmore(){MKT.lim+=60;mxList()},
+ mxtab(i){_tab(i);if(i==='crypto'&&Date.now()-(MKT.spotAt||0)>20000)fetchAllSpot().then(()=>mxList());if(['fut','com','stk'].includes(i)&&MKT.futOk)mxFetchF().then(()=>mxList())},
  mxset(){mxSettings()},
  mxlive(){MKT.view.off=0;mxReq()},
  mxcol(){const T=cTheme();T.dc='';cSave();MKT.ci++;mxTools()},
@@ -1538,7 +1566,7 @@ function bind(){const cv=$('#chcv');if(!cv)return;const box=cv.parentElement;
   V.n=clamp(V.n*(e.deltaY>0?1.12:.89),8,1500);const n1=Math.round(V.n);V.off=Math.round(Dl-(anchor-f*n1+n1));mxReq()}}
 const _mount=mxMount;window.mxMount=function(){_mount();bind()};
 const _init=mxInit;window.mxInit=async function(){await _init();yStart()};
-const _stop=mxStop;window.mxStop=function(){_stop();clearInterval(MKT.yT);stopLive();fsOff();const p=$('#cfgp');if(p)p.remove()};
+const _stop=mxStop;window.mxStop=function(){_stop();clearInterval(MKT.yT);clearInterval(MKT.bT);stopLive();fsOff();const p=$('#cfgp');if(p)p.remove()};
 })();
 
 </script>
